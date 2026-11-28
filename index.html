@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Èlia English Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF9F3;
+      --surface: #FFFFFF;
+      --text: #2A2A2A;
+      --text-light: #666666;
+      --border: #E8E0D8;
+      --primary: #4A6FA5;
+      --primary-light: #EBF0F8;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --env:     #4CAF82; --env-bg:    #EBF7F1;
+      --tech:    #5B9BD5; --tech-bg:   #EBF3FC;
+      --health:  #E07B54; --health-bg: #FBF0EB;
+      --edu:     #9B6DC5; --edu-bg:    #F4EEF9;
+      --travel:  #E6A817; --travel-bg: #FDF5E0;
+      --equal:   #E05C8A; --equal-bg:  #FCEEF4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lexend', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--primary); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .logo-text { font-weight: 700; font-size: 18px; color: var(--primary); }
+    .logo-sub  { font-size: 12px; color: var(--text-light); font-weight: 400; }
+    .back-btn {
+      display: none; align-items: center; gap: 8px;
+      background: none; border: none;
+      font-family: 'Lexend', sans-serif; font-size: 15px;
+      color: var(--primary); cursor: pointer;
+      padding: 6px 10px; border-radius: 8px; font-weight: 500;
+    }
+    .back-btn:hover { background: var(--primary-light); }
+
+    /* ─── SCREENS ─── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+    main { padding-bottom: 90px; }
+
+    /* ─── HOME ─── */
+    .home-hero { padding: 32px 24px 24px; text-align: center; }
+    .home-hero h1 { font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .home-hero p  { font-size: 15px; color: var(--text-light); max-width: 400px; margin: 0 auto; }
+    .level-badge {
+      display: inline-block; background: var(--primary-light); color: var(--primary);
+      padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 12px;
+    }
+    .know-yourself-banner {
+      margin: 0 24px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      color: white;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .know-yourself-banner:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.35); }
+    .know-yourself-banner:active { transform: scale(0.98); }
+    .ky-icon { font-size: 36px; }
+    .ky-text h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .ky-text p  { font-size: 13px; opacity: 0.9; line-height: 1.4; }
+    .ky-arrow   { margin-left: auto; font-size: 20px; opacity: 0.8; }
+
+    .section-title {
+      font-size: 13px; font-weight: 600; color: var(--text-light);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0 24px; margin-bottom: 14px;
+    }
+    .topics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 24px 32px; }
+    .topic-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 20px 16px; cursor: pointer;
+      border: 1.5px solid var(--border);
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left; position: relative; overflow: hidden;
+    }
+    .topic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .topic-card:active { transform: scale(0.98); }
+    .topic-emoji { font-size: 32px; margin-bottom: 10px; display: block; }
+    .topic-name  { font-weight: 600; font-size: 14px; line-height: 1.3; margin-bottom: 4px; }
+    .topic-label { font-size: 13px; color: var(--text-light); }
+    .topic-progress-mini { display: flex; gap: 4px; margin-top: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background .4s; }
+    .dot.done { background: var(--accent, var(--env)); }
+    .dot.done { background: currentColor; }
+    .topic-env    { --accent: var(--env); }
+    .topic-tech   { --accent: var(--tech); }
+    .topic-health { --accent: var(--health); }
+    .topic-edu    { --accent: var(--edu); }
+    .topic-travel { --accent: var(--travel); }
+    .topic-equal  { --accent: var(--equal); }
+    .topic-card { border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); }
+    .topic-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px; background: var(--accent);
+    }
+    .topic-name { color: var(--accent); }
+
+    /* ─── TOPIC SCREEN ─── */
+    .topic-header { padding: 24px 24px 20px; display: flex; align-items: center; gap: 16px; }
+    .topic-header-icon { font-size: 44px; line-height: 1; }
+    .topic-header-info h2 { font-size: 22px; font-weight: 700; }
+    .topic-header-info p  { font-size: 14px; color: var(--text-light); margin-top: 2px; }
+    .skills-tabs {
+      display: flex; overflow-x: auto; gap: 8px;
+      padding: 0 24px 16px; scrollbar-width: none;
+    }
+    .skills-tabs::-webkit-scrollbar { display: none; }
+    .skill-tab {
+      flex-shrink: 0; padding: 8px 16px; border-radius: 20px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; color: var(--text-light); transition: all 0.15s;
+    }
+    .skill-tab.active { background: var(--accent, var(--primary)); border-color: var(--accent, var(--primary)); color: white; }
+    .skill-tab:hover:not(.active) { border-color: var(--accent, var(--primary)); color: var(--accent, var(--primary)); }
+    .skill-panel { display: none; padding: 0 24px 32px; animation: fadeIn 0.2s ease; }
+    .skill-panel.active { display: block; }
+
+    /* ─── CONEIX-TE SCREEN ─── */
+    #knowScreen { background: var(--bg); }
+
+    /* Intro */
+    .ky-intro {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 32px 24px 36px; text-align: center; color: white;
+    }
+    .ky-intro-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+    .ky-intro h1 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+    .ky-intro p  { font-size: 15px; opacity: 0.9; line-height: 1.6; max-width: 340px; margin: 0 auto; }
+    .start-btn {
+      display: inline-block; margin-top: 20px;
+      background: white; color: #667eea;
+      padding: 12px 28px; border-radius: 25px;
+      font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 16px;
+      cursor: pointer; border: none; transition: transform 0.15s;
+    }
+    .start-btn:hover { transform: scale(1.03); }
+
+    /* Quiz */
+    .quiz-container { padding: 24px; }
+    .quiz-progress-wrap { margin-bottom: 20px; }
+    .quiz-step-label { font-size: 13px; color: var(--text-light); margin-bottom: 8px; }
+    .quiz-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .quiz-bar-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 3px; transition: width 0.4s ease; }
+
+    .question-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 24px; margin-bottom: 20px;
+    }
+    .question-num { font-size: 12px; color: var(--text-light); margin-bottom: 8px; font-weight: 500; }
+    .question-text { font-size: 17px; font-weight: 500; line-height: 1.5; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px 18px;
+      font-family: 'Lexend', sans-serif; font-size: 15px; font-weight: 400;
+      color: var(--text); cursor: pointer; text-align: left;
+      transition: all 0.15s; display: flex; align-items: center; gap: 12px;
+    }
+    .option-btn:hover { border-color: #667eea; background: #f0eeff; }
+    .option-btn.selected { border-color: #667eea; background: #f0eeff; color: #4a3fa5; font-weight: 600; }
+    .option-emoji { font-size: 20px; }
+
+    /* Results */
+    .results-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 28px 24px; color: white; text-align: center;
+    }
+    .results-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .results-header p  { font-size: 14px; opacity: 0.9; }
+
+    .results-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+    .challenge-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid var(--border); overflow: hidden;
+    }
+    .challenge-header {
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; user-select: none;
+    }
+    .challenge-emoji { font-size: 28px; }
+    .challenge-name  { font-weight: 600; font-size: 16px; }
+    .challenge-desc  { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+    .challenge-toggle { margin-left: auto; font-size: 18px; color: var(--text-light); transition: transform 0.2s; }
+    .challenge-card.open .challenge-toggle { transform: rotate(180deg); }
+
+    .challenge-body { display: none; padding: 0 20px 20px; }
+    .challenge-card.open .challenge-body { display: block; }
+
+    .why-box {
+      background: #f8f5ff; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+      border-left: 4px solid #9B6DC5;
+    }
+    .why-box p { font-size: 14px; color: #4a3a6a; line-height: 1.6; }
+
+    .strategies-title { font-size: 13px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .strategy-item {
+      display: flex; gap: 10px; margin-bottom: 10px;
+      background: var(--bg); border-radius: 10px; padding: 12px 14px;
+    }
+    .strategy-icon { font-size: 18px; flex-shrink: 0; }
+    .strategy-text { font-size: 14px; line-height: 1.5; }
+    .strategy-text strong { display: block; font-weight: 600; }
+    .strategy-text span   { color: var(--text-light); }
+
+    .exam-tip {
+      background: #fff8e6; border-radius: 10px; padding: 12px 14px; margin-top: 12px;
+      border-left: 4px solid var(--travel);
+    }
+    .exam-tip-label { font-size: 11px; font-weight: 700; color: #b07a00; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .exam-tip p { font-size: 13px; color: #5a4a00; }
+
+    .strengths-box {
+      background: #f0faf4; border-radius: var(--radius); padding: 20px;
+      border: 1.5px solid #c0e8d0; margin-bottom: 24px;
+    }
+    .strengths-box h3 { font-size: 16px; font-weight: 700; color: #2a6a4a; margin-bottom: 12px; }
+    .strength-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 14px; }
+
+    .redo-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: none; border: 1.5px solid var(--border); border-radius: 25px;
+      padding: 10px 20px; font-family: 'Lexend', sans-serif; font-size: 14px;
+      color: var(--text-light); cursor: pointer; margin: 0 auto 32px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .redo-btn:hover { border-color: #667eea; color: #667eea; }
+
+    /* ─── GENERIC CARDS ─── */
+    .coming-soon {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px dashed var(--border); padding: 40px 24px; text-align: center;
+    }
+    .coming-soon-icon { font-size: 48px; margin-bottom: 16px; }
+    .coming-soon h3   { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .coming-soon p    { font-size: 14px; color: var(--text-light); max-width: 260px; margin: 0 auto; }
+
+    .skill-intro {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 20px; margin-bottom: 16px;
+    }
+    .skill-intro h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .skill-intro p  { font-size: 14px; color: var(--text-light); }
+    .feature-row {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border-radius: 12px;
+      border: 1.5px solid var(--border); padding: 14px 16px; margin-bottom: 10px;
+    }
+    .feature-icon { font-size: 22px; }
+    .feature-text { font-size: 14px; }
+    .feature-text strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    .feature-text span   { color: var(--text-light); font-size: 13px; }
+
+    /* ─── FLASHCARDS ─── */
+    .fc-wrap { padding: 0 24px 32px; }
+    .fc-topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .fc-counter { font-size:13px; color:var(--text-light); font-weight:500; }
+    .fc-dots { display:flex; gap:5px; flex-wrap:wrap; }
+    .fc-dot { width:9px; height:9px; border-radius:50%; background:var(--border); transition:background .2s; }
+    .fc-dot.known { background:#4CAF82; }
+    .fc-dot.practice { background:#E6A817; }
+    .fc-dot.current { background:var(--primary); transform:scale(1.2); }
+
+    .fc-scene { perspective:1000px; margin-bottom:16px; cursor:pointer; }
+    .fc-card {
+      position:relative; width:100%; min-height:220px;
+      transform-style:preserve-3d; transition:transform .45s ease;
+      border-radius:var(--radius);
+    }
+    .fc-card.flipped { transform:rotateY(180deg); }
+    .fc-front, .fc-back {
+      position:absolute; width:100%; min-height:220px;
+      backface-visibility:hidden; border-radius:var(--radius);
+      border:1.5px solid var(--border); padding:24px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center;
+    }
+    .fc-front { background:var(--surface); }
+    .fc-back  { background:#f5f8ff; transform:rotateY(180deg); }
+    .fc-emoji { font-size:48px; margin-bottom:10px; }
+    .fc-word  { font-size:26px; font-weight:700; color:var(--primary); margin-bottom:6px; }
+    .fc-phonetic { font-size:14px; color:#9B6DC5; margin-bottom:14px; letter-spacing:.03em; }
+    .fc-speak-btn {
+      background:var(--primary-light); border:none; border-radius:20px;
+      padding:7px 16px; font-family:'Lexend',sans-serif; font-size:13px;
+      color:var(--primary); cursor:pointer; font-weight:500; margin-bottom:14px;
+    }
+    .fc-hint { font-size:12px; color:var(--text-light); }
+    .fc-translation { font-size:22px; font-weight:700; color:#2a6a4a; margin-bottom:14px; }
+    .fc-example { font-size:14px; color:var(--text); line-height:1.6; margin-bottom:6px; font-style:italic; }
+    .fc-example-ca { font-size:13px; color:var(--text-light); line-height:1.5; }
+
+    .fc-actions { display:flex; gap:10px; margin-bottom:14px; }
+    .fc-btn {
+      flex:1; padding:12px; border-radius:12px; border:none;
+      font-family:'Lexend',sans-serif; font-size:14px; font-weight:600;
+      cursor:pointer; transition:transform .1s;
+    }
+    .fc-btn:active { transform:scale(.97); }
+    .fc-btn-practice { background:#fff3cd; color:#856404; }
+    .fc-btn-know     { background:#d1f4e4; color:#1a7a4a; }
+    .fc-nav { display:flex; justify-content:center; gap:12px; }
+    .fc-nav-btn {
+      background:none; border:1.5px solid var(--border); border-radius:50%;
+      width:40px; height:40px; font-size:18px; cursor:pointer;
+      font-family:'Lexend',sans-serif; color:var(--text-light);
+      transition:border-color .15s, color .15s;
+    }
+    .fc-nav-btn:hover { border-color:var(--primary); color:var(--primary); }
+
+    .fc-complete {
+      background:var(--surface); border-radius:var(--radius);
+      border:1.5px solid var(--border); padding:28px 20px; text-align:center;
+    }
+    .fc-complete h3 { font-size:20px; font-weight:700; margin-bottom:8px; }
+    .fc-complete p  { font-size:14px; color:var(--text-light); margin-bottom:20px; }
+    .fc-restart-btn {
+      background:var(--primary); color:white; border:none; border-radius:25px;
+      padding:11px 24px; font-family:'Lexend',sans-serif; font-size:14px;
+      font-weight:600; cursor:pointer; margin-right:10px;
+    }
+    .fc-quiz-btn {
+      background:var(--env); color:white; border:none; border-radius:25px;
+      padding:11px 24px; font-family:'Lexend',sans-serif; font-size:14px;
+      font-weight:600; cursor:pointer;
+    }
+
+    /* Mini Quiz */
+    .quiz-q-card { background:var(--surface); border-radius:var(--radius); border:1.5px solid var(--border); padding:20px; margin-bottom:14px; }
+    .quiz-q-word { font-size:24px; font-weight:700; color:var(--primary); text-align:center; margin-bottom:18px; }
+    .quiz-opts { display:flex; flex-direction:column; gap:9px; }
+    .quiz-opt {
+      background:var(--bg); border:1.5px solid var(--border); border-radius:10px;
+      padding:12px 16px; font-family:'Lexend',sans-serif; font-size:14px;
+      cursor:pointer; text-align:left; transition:all .15s;
+    }
+    .quiz-opt.correct { background:#d1f4e4; border-color:#4CAF82; color:#1a7a4a; font-weight:600; }
+    .quiz-opt.wrong   { background:#fde8e8; border-color:#e05c5c; color:#a01a1a; }
+    .quiz-opt:disabled { cursor:default; }
+    .quiz-score { text-align:center; padding:24px; }
+    .quiz-score .score-num { font-size:48px; font-weight:700; color:var(--primary); }
+    .quiz-score p { font-size:15px; color:var(--text-light); margin-top:8px; }
+
+    /* ─── GRAMMAR ─── */
+    .gr-wrap { padding: 0 24px 32px; }
+    .gr-title { font-size:20px; font-weight:700; color:var(--primary); margin-bottom:6px; }
+    .gr-subtitle { font-size:14px; color:var(--text-light); margin-bottom:20px; }
+    .gr-box { background:var(--surface); border-radius:var(--radius); border:1.5px solid var(--border); padding:20px; margin-bottom:16px; }
+    .gr-box h4 { font-size:15px; font-weight:700; margin-bottom:12px; }
+    .gr-formula {
+      background:#f0f4ff; border-radius:10px; padding:14px 16px;
+      font-size:15px; font-weight:600; text-align:center; margin-bottom:14px;
+      letter-spacing:.02em; line-height:1.8;
+    }
+    .gr-s { color:#3a7bd5; } /* subject */
+    .gr-b { color:#e07b00; } /* to be */
+    .gr-p { color:#2a9a5a; } /* past participle */
+    .gr-ex { font-size:14px; line-height:1.7; }
+    .gr-ex-row { display:flex; gap:8px; margin-bottom:8px; }
+    .gr-label { font-size:11px; font-weight:700; color:var(--text-light); text-transform:uppercase; min-width:48px; padding-top:2px; }
+    .gr-sent { font-size:14px; }
+    .gr-arrow { text-align:center; font-size:20px; color:var(--text-light); margin:4px 0; }
+
+    .gr-tenses { display:flex; flex-direction:column; gap:8px; margin-bottom:4px; }
+    .gr-tense-row { background:var(--bg); border-radius:10px; padding:12px 14px; }
+    .gr-tense-top { display:flex; align-items:center; gap:10px; margin-bottom:5px; }
+    .gr-tense-name { font-size:12px; font-weight:700; color:var(--text-light); min-width:100px; }
+    .gr-tense-form { font-size:14px; font-weight:600; }
+    .gr-tense-example { font-size:13px; color:var(--text-light); font-style:italic; padding-left:4px; }
+
+    /* Exercises */
+    .gr-ex-section { margin-top:8px; }
+    .gr-ex-title { font-size:13px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px; }
+    .gr-exercise { background:var(--surface); border-radius:12px; border:1.5px solid var(--border); padding:16px; margin-bottom:12px; }
+    .gr-exercise.correct { border-color:#4CAF82; background:#f0faf4; }
+    .gr-exercise.wrong   { border-color:#E05C5C; background:#fff0f0; }
+    .gr-ex-num { font-size:11px; font-weight:700; color:var(--text-light); margin-bottom:8px; }
+    .gr-ex-sentence { font-size:15px; line-height:1.7; margin-bottom:12px; }
+    .gr-input {
+      background:var(--bg); border:1.5px solid var(--border); border-radius:8px;
+      padding:9px 12px; font-family:'Lexend',sans-serif; font-size:14px;
+      width:100%; outline:none; transition:border-color .15s;
+    }
+    .gr-input:focus { border-color:var(--primary); }
+    .gr-input.correct { border-color:#4CAF82; background:#f0faf4; color:#1a7a4a; }
+    .gr-input.wrong   { border-color:#E05C5C; background:#fff0f0; color:#a01a1a; }
+    .gr-check-btn {
+      margin-top:10px; background:var(--primary); color:white; border:none;
+      border-radius:8px; padding:8px 18px; font-family:'Lexend',sans-serif;
+      font-size:13px; font-weight:600; cursor:pointer;
+    }
+    .gr-feedback { margin-top:10px; font-size:13px; font-weight:500; }
+    .gr-feedback.ok  { color:#1a7a4a; }
+    .gr-feedback.err { color:#a01a1a; }
+    .gr-score-bar { background:var(--border); border-radius:4px; height:6px; margin-top:16px; overflow:hidden; }
+    .gr-score-fill { height:100%; background:#4CAF82; border-radius:4px; transition:width .4s; }
+
+    /* ─── READING ─── */
+    .rd-wrap { padding: 0 24px 32px; }
+    .rd-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .rd-title-block h3 { font-size:18px; font-weight:700; }
+    .rd-title-block p  { font-size:12px; color:var(--text-light); margin-top:2px; }
+    .rd-audio-btn {
+      display:flex; align-items:center; gap:7px; background:var(--primary);
+      color:white; border:none; border-radius:20px; padding:9px 16px;
+      font-family:'Lexend',sans-serif; font-size:13px; font-weight:600; cursor:pointer;
+      flex-shrink:0; transition:background .15s;
+    }
+    .rd-audio-btn.playing { background:#E05C8A; }
+    .rd-text-box {
+      background:var(--surface); border-radius:var(--radius);
+      border:1.5px solid var(--border); padding:20px;
+      font-size:16px; line-height:2; margin-bottom:20px;
+    }
+    .rd-text-box p { margin-bottom:14px; }
+    .rd-text-box p:last-child { margin-bottom:0; }
+    .rd-highlight { background:#fff3b0; border-radius:3px; padding:1px 3px; cursor:help; }
+    .rd-p-num { font-size:11px; font-weight:700; color:var(--text-light); margin-right:6px; }
+
+    .rd-q-title { font-size:13px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px; }
+    .rd-question { background:var(--surface); border-radius:12px; border:1.5px solid var(--border); padding:16px; margin-bottom:12px; }
+    .rd-question.correct { border-color:#4CAF82; background:#f0faf4; }
+    .rd-question.wrong   { border-color:#E05C5C; background:#fff0f0; }
+    .rd-q-label { font-size:11px; font-weight:700; color:var(--text-light); text-transform:uppercase; margin-bottom:8px; }
+    .rd-q-text  { font-size:15px; font-weight:500; margin-bottom:12px; line-height:1.5; }
+    .rd-tf-btns { display:flex; gap:10px; }
+    .rd-tf-btn {
+      flex:1; padding:10px; border-radius:10px; border:1.5px solid var(--border);
+      font-family:'Lexend',sans-serif; font-size:14px; font-weight:600; cursor:pointer;
+      background:var(--bg); transition:all .15s;
+    }
+    .rd-tf-btn:hover { border-color:var(--primary); background:var(--primary-light); }
+    .rd-tf-btn.correct { background:#d1f4e4; border-color:#4CAF82; color:#1a7a4a; }
+    .rd-tf-btn.wrong   { background:#fde8e8; border-color:#E05C5C; color:#a01a1a; }
+    .rd-open-input { width:100%; background:var(--bg); border:1.5px solid var(--border); border-radius:8px; padding:10px 12px; font-family:'Lexend',sans-serif; font-size:14px; resize:vertical; min-height:70px; outline:none; }
+    .rd-open-input:focus { border-color:var(--primary); }
+    .rd-show-ans { margin-top:10px; background:none; border:1.5px solid var(--border); border-radius:8px; padding:8px 14px; font-family:'Lexend',sans-serif; font-size:13px; color:var(--text-light); cursor:pointer; }
+    .rd-answer-box { margin-top:10px; background:#f5f0ff; border-radius:8px; padding:12px 14px; font-size:13px; color:#3a2a5a; border-left:3px solid #9B6DC5; display:none; }
+
+    /* ─── LISTENING ─── */
+    .ls-wrap { padding: 0 24px 32px; }
+    .ls-player {
+      background: linear-gradient(135deg, #1a2a4a 0%, #2d4a8a 100%);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px; color: white;
+    }
+    .ls-player-title { font-size:13px; opacity:.7; margin-bottom:4px; }
+    .ls-player-track { font-size:17px; font-weight:700; margin-bottom:18px; }
+    .ls-controls { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .ls-play-btn {
+      width:52px; height:52px; border-radius:50%;
+      background:white; color:#2d4a8a; border:none;
+      font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; transition:transform .15s;
+    }
+    .ls-play-btn:hover { transform:scale(1.07); }
+    .ls-progress-wrap { flex:1; }
+    .ls-progress-bar { height:5px; background:rgba(255,255,255,.25); border-radius:3px; overflow:hidden; margin-bottom:6px; }
+    .ls-progress-fill { height:100%; background:white; border-radius:3px; width:0%; transition:width .5s linear; }
+    .ls-time { font-size:12px; opacity:.7; }
+    .ls-speed-btns { display:flex; gap:6px; }
+    .ls-speed-btn {
+      background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+      color:white; border-radius:14px; padding:5px 12px;
+      font-family:'Lexend',sans-serif; font-size:12px; font-weight:600; cursor:pointer;
+      transition:background .15s;
+    }
+    .ls-speed-btn.active { background:white; color:#2d4a8a; }
+
+    .ls-transcript-toggle {
+      display:flex; align-items:center; gap:8px; background:none;
+      border:1.5px solid var(--border); border-radius:10px;
+      padding:10px 14px; width:100%; font-family:'Lexend',sans-serif;
+      font-size:14px; color:var(--text-light); cursor:pointer; margin-bottom:16px;
+      transition:border-color .15s;
+    }
+    .ls-transcript-toggle:hover { border-color:var(--primary); color:var(--primary); }
+    .ls-transcript-box {
+      background:var(--surface); border-radius:var(--radius);
+      border:1.5px solid var(--border); padding:20px;
+      font-size:15px; line-height:2; display:none; margin-bottom:16px;
+    }
+    .ls-transcript-box p { margin-bottom:12px; }
+    .ls-transcript-box p:last-child { margin-bottom:0; }
+    .ls-transcript-note {
+      background:#fff8e6; border-radius:8px; padding:10px 14px;
+      font-size:12px; color:#856404; margin-bottom:14px;
+      border-left:3px solid var(--travel);
+    }
+
+    /* ─── WRITING ─── */
+    .wr-section-title { font-size:15px; font-weight:700; color:var(--text); margin:0 0 10px; display:flex; align-items:center; gap:7px; }
+    .wr-structure { margin:0 0 24px; }
+    .wr-block {
+      display:flex; align-items:flex-start; gap:12px;
+      background:var(--surface); border-radius:12px; padding:14px 16px;
+      margin-bottom:8px; border-left:4px solid var(--bc);
+    }
+    .wr-block-num {
+      min-width:30px; height:30px; background:var(--bc); color:white;
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:14px; font-weight:700; flex-shrink:0; margin-top:1px;
+    }
+    .wr-block-body { flex:1; }
+    .wr-block-name { font-weight:700; font-size:15px; margin-bottom:2px; }
+    .wr-block-desc { font-size:13px; color:var(--text-light); line-height:1.5; }
+    .wr-block-hint { font-size:12px; color:var(--bc); font-weight:600; margin-top:4px; }
+    .wr-block-words { font-size:11px; background:var(--surface); color:var(--text-light); border:1px solid var(--border); border-radius:20px; padding:2px 10px; display:inline-block; margin-top:6px; }
+
+    .wr-connectors { margin:0 0 24px; }
+    .wr-conn-group { margin-bottom:14px; }
+    .wr-conn-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-light); margin-bottom:7px; }
+    .wr-conn-chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .wr-chip {
+      background:var(--surface); border:1.5px solid var(--border);
+      border-radius:20px; padding:5px 12px; font-size:13px;
+      cursor:pointer; transition:all .15s; user-select:none;
+    }
+    .wr-chip:hover { border-color:var(--primary); color:var(--primary); }
+    .wr-chip.copied { background:var(--primary); color:white; border-color:var(--primary); }
+
+    .wr-model { margin:0 0 24px; }
+    .wr-model-box {
+      background:var(--surface); border-radius:14px; padding:18px 20px;
+      border:1.5px solid var(--border); position:relative;
+    }
+    .wr-model-box p { margin-bottom:12px; font-size:15px; line-height:1.8; }
+    .wr-model-box p:last-child { margin-bottom:0; }
+    .wr-model-label {
+      display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:.07em; border-radius:4px; padding:1px 7px; margin-right:5px;
+    }
+    .wr-read-btn {
+      position:absolute; top:12px; right:14px;
+      background:none; border:1.5px solid var(--border); border-radius:8px;
+      padding:5px 11px; font-size:13px; cursor:pointer; font-family:'Lexend',sans-serif;
+      color:var(--text-light); transition:all .15s;
+    }
+    .wr-read-btn:hover { border-color:var(--primary); color:var(--primary); }
+
+    .wr-template { margin:0 0 24px; }
+    .wr-tmpl-box {
+      background:var(--surface); border-radius:14px; padding:18px 20px;
+      border:2px dashed var(--border);
+    }
+    .wr-tmpl-row { margin-bottom:16px; }
+    .wr-tmpl-row:last-child { margin-bottom:0; }
+    .wr-tmpl-row label { font-size:13px; font-weight:600; color:var(--text-light); display:block; margin-bottom:5px; }
+    .wr-tmpl-row textarea {
+      width:100%; background:var(--bg); border:1.5px solid var(--border); border-radius:10px;
+      padding:10px 13px; font-family:'Lexend',sans-serif; font-size:15px; line-height:1.7;
+      color:var(--text); resize:vertical; min-height:70px; outline:none;
+      transition:border-color .15s;
+    }
+    .wr-tmpl-row textarea:focus { border-color:var(--primary); }
+    .wr-tmpl-row textarea::placeholder { color:#bbb; }
+    .wr-word-count { font-size:12px; color:var(--text-light); text-align:right; margin-top:4px; }
+    .wr-word-count span { font-weight:700; color:var(--text); }
+    .wr-submit-row { display:flex; gap:10px; margin-top:16px; }
+    .wr-submit-btn {
+      flex:1; padding:13px; background:var(--accent); color:white;
+      border:none; border-radius:12px; font-family:'Lexend',sans-serif;
+      font-size:15px; font-weight:600; cursor:pointer; transition:all .15s;
+    }
+    .wr-submit-btn:hover { opacity:.9; transform:translateY(-1px); }
+    .wr-clear-btn {
+      padding:13px 18px; background:none; border:1.5px solid var(--border);
+      border-radius:12px; font-family:'Lexend',sans-serif; font-size:14px;
+      cursor:pointer; color:var(--text-light); transition:all .15s;
+    }
+    .wr-feedback {
+      background:#f0faf4; border-radius:12px; padding:16px 18px;
+      border-left:4px solid var(--env); margin-top:16px; display:none;
+    }
+    .wr-feedback.show { display:block; }
+    .wr-feedback-title { font-weight:700; font-size:15px; color:#2d7a4a; margin-bottom:10px; }
+    .wr-feedback ul { padding-left:20px; }
+    .wr-feedback li { font-size:14px; line-height:1.7; margin-bottom:6px; }
+
+    /* ─── BOTTOM NAV ─── */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1.5px solid var(--border);
+      display: flex; padding: 10px 16px 16px; gap: 4px; z-index: 100;
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; padding: 6px; border-radius: 10px; border: none;
+      background: none; cursor: pointer; font-family: 'Lexend', sans-serif;
+      transition: background 0.15s;
+    }
+    .nav-item:hover  { background: var(--primary-light); }
+    .nav-item.active { background: var(--primary-light); }
+    .nav-icon  { font-size: 22px; }
+    .nav-label { font-size: 11px; color: var(--text-light); font-weight: 500; }
+    .nav-item.active .nav-label { color: var(--primary); font-weight: 600; }
+
+    /* ─── XP TOAST ─── */
+    #xp-toast {
+      position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+      background:#2A2A2A; color:white; border-radius:40px; padding:10px 22px;
+      font-size:15px; font-weight:600; white-space:nowrap; z-index:999;
+      opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+      display:flex; align-items:center; gap:8px;
+    }
+    #xp-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    #xp-toast .xp-amt { color:#FFD700; font-size:17px; }
+
+    /* ─── PROGRESS SCREEN ─── */
+    .pg-hero {
+      background:linear-gradient(135deg,#4A6FA5,#6B8FC5);
+      border-radius:20px; padding:24px; margin-bottom:20px; color:white;
+      display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    }
+    .pg-stat { flex:1; min-width:80px; text-align:center; }
+    .pg-stat-num { font-size:36px; font-weight:700; line-height:1; }
+    .pg-stat-label { font-size:12px; opacity:.8; margin-top:4px; }
+    .pg-stat-divider { width:1px; background:rgba(255,255,255,.25); align-self:stretch; }
+    .pg-xp-bar-wrap { background:rgba(255,255,255,.2); border-radius:8px; height:8px; margin-top:10px; overflow:hidden; }
+    .pg-xp-bar-fill { height:100%; background:#FFD700; border-radius:8px; transition:width .6s ease; }
+    .pg-xp-next { font-size:11px; opacity:.7; margin-top:4px; text-align:center; }
+
+    .pg-section-title { font-size:16px; font-weight:700; margin:0 0 12px; }
+    .pg-topic-row {
+      background:var(--surface); border-radius:14px; padding:14px 16px;
+      margin-bottom:10px; border:1.5px solid var(--border);
+    }
+    .pg-topic-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .pg-topic-emoji { font-size:20px; }
+    .pg-topic-name { font-weight:600; font-size:15px; flex:1; }
+    .pg-topic-pct { font-size:13px; color:var(--text-light); font-weight:600; }
+    .pg-skills { display:flex; gap:6px; }
+    .pg-skill-dot {
+      flex:1; height:8px; border-radius:4px; background:var(--border);
+      transition:background .4s ease;
+    }
+    .pg-skill-dot.done { background:var(--env); }
+
+    .pg-achievements { margin-top:20px; }
+    .pg-badge-grid { display:flex; flex-wrap:wrap; gap:10px; }
+    .pg-badge {
+      background:var(--surface); border:1.5px solid var(--border);
+      border-radius:14px; padding:12px 14px; display:flex; align-items:center;
+      gap:10px; flex:1; min-width:140px;
+    }
+    .pg-badge.unlocked { border-color:#FFD700; background:#fffdf0; }
+    .pg-badge.locked   { opacity:.45; }
+    .pg-badge-icon { font-size:24px; }
+    .pg-badge-body {}
+    .pg-badge-name { font-size:13px; font-weight:700; line-height:1.3; }
+    .pg-badge-desc { font-size:11px; color:var(--text-light); margin-top:2px; }
+
+    .pg-history { margin-top:20px; }
+    .pg-hist-row {
+      display:flex; align-items:center; gap:10px;
+      padding:10px 0; border-bottom:1px solid var(--border);
+      font-size:14px;
+    }
+    .pg-hist-row:last-child { border-bottom:none; }
+    .pg-hist-date { color:var(--text-light); font-size:12px; min-width:60px; }
+    .pg-hist-label { flex:1; }
+    .pg-hist-xp { color:#E6A817; font-weight:700; }
+
+    /* ─── SOUNDS SCREEN ─── */
+    .snd-intro { background:linear-gradient(135deg,#fff8e6,#fffbf0); border-radius:16px; padding:20px; margin-bottom:24px; border:1.5px solid #f0d090; }
+    .snd-intro h2 { font-size:20px; font-weight:700; margin-bottom:6px; }
+    .snd-intro p  { font-size:14px; color:var(--text-light); line-height:1.6; }
+    .snd-group { margin-bottom:28px; }
+    .snd-group-title {
+      font-size:16px; font-weight:700; margin-bottom:4px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .snd-group-rule {
+      font-size:13px; color:var(--text-light); line-height:1.5;
+      margin-bottom:12px; padding-left:30px;
+    }
+    .snd-rule-pill {
+      display:inline-block; background:var(--rc,#e8f4fd); color:var(--rct,#1a5a8a);
+      border-radius:20px; padding:3px 12px; font-size:12px; font-weight:700;
+      margin-bottom:8px;
+    }
+    .snd-cards { display:flex; flex-direction:column; gap:8px; }
+    .snd-card {
+      background:var(--surface); border:1.5px solid var(--border);
+      border-radius:12px; padding:12px 14px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .snd-pattern {
+      min-width:52px; text-align:center; font-size:20px; font-weight:700;
+      color:var(--rc,var(--primary)); background:var(--rcbg,var(--primary-light));
+      border-radius:8px; padding:6px 4px; line-height:1.2;
+    }
+    .snd-pattern sub { font-size:11px; font-weight:400; opacity:.7; }
+    .snd-body { flex:1; min-width:0; }
+    .snd-examples { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:4px; }
+    .snd-ex-chip {
+      background:var(--bg); border:1px solid var(--border); border-radius:8px;
+      padding:3px 9px; font-size:14px; cursor:pointer; transition:all .15s;
+      display:flex; align-items:center; gap:4px;
+    }
+    .snd-ex-chip:hover { background:var(--rcbg,var(--primary-light)); border-color:var(--rc,var(--primary)); }
+    .snd-ex-chip b  { color:var(--rc,var(--primary)); }
+    .snd-tip  { font-size:12px; color:var(--text-light); font-style:italic; }
+    .snd-play-btn {
+      min-width:36px; height:36px; border-radius:50%; border:none;
+      background:var(--rcbg,var(--primary-light)); color:var(--rc,var(--primary));
+      font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:all .15s; flex-shrink:0;
+    }
+    .snd-play-btn:hover { transform:scale(1.1); }
+    .snd-divider { border:none; border-top:1.5px solid var(--border); margin:4px 0 16px; }
+
+    /* ─── PROFILE TIP BANNER ─── */
+    .profile-tip {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #f5f0ff; border-radius: 12px;
+      border-left: 4px solid #9B6DC5;
+      padding: 12px 14px; margin-bottom: 16px;
+      animation: fadeIn 0.3s ease;
+    }
+    .profile-tip-icon { font-size: 20px; flex-shrink: 0; }
+    .profile-tip-body { font-size: 13px; line-height: 1.5; color: #3a2a5a; }
+    .profile-tip-label { font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #9B6DC5; margin-bottom: 3px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 360px) { .topics-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📖</div>
+    <div>
+      <div class="logo-text">Èlia English Hub</div>
+      <div class="logo-sub">B1 → B2 · 2n Batxillerat</div>
+    </div>
+  </div>
+  <button class="back-btn" id="backBtn" onclick="navBack()">← Enrere</button>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════
+     HOME SCREEN
+══════════════════════════════════ -->
+<div class="screen active" id="homeScreen">
+  <div class="home-hero">
+    <h1>Hola, Èlia! 👋</h1>
+    <p>Escull un tema i comença a practicar. Cada tema treballa vocabulari, gramàtica, lectura i escriptura.</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+      <span class="level-badge">🎯 Nivell B1 → B2</span>
+      <span class="level-badge" id="hero-streak" style="background:rgba(255,255,255,.18);display:none;">🔥 <span id="hero-streak-num">0</span> dies</span>
+      <span class="level-badge" id="hero-xp" style="background:rgba(255,255,255,.18);display:none;">✨ <span id="hero-xp-num">0</span> XP</span>
+    </div>
+  </div>
+
+  <div class="know-yourself-banner" onclick="openKnowYourself()">
+    <span class="ky-icon">🧠</span>
+    <div class="ky-text">
+      <h3>Coneix-te</h3>
+      <p>Descobreix com aprens tu i les millors estratègies per a tu</p>
+    </div>
+    <span class="ky-arrow">→</span>
+  </div>
+
+  <div class="know-yourself-banner" onclick="openSounds()" style="background:linear-gradient(135deg,#F5A623,#E6901A);border-color:#c97d10;">
+    <span class="ky-icon">🔊</span>
+    <div class="ky-text">
+      <h3>Sons de l'anglès</h3>
+      <p>Aprèn els patrons de pronunciació per llegir millor</p>
+    </div>
+    <span class="ky-arrow">→</span>
+  </div>
+
+  <p class="section-title">Escull un tema</p>
+  <div class="topics-grid">
+    <div class="topic-card topic-env" onclick="openTopic('env')">
+      <span class="topic-emoji">🌍</span>
+      <div class="topic-name">Environment</div>
+      <div class="topic-label">Medi ambient i clima</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="topic-card topic-tech" onclick="openTopic('tech')">
+      <span class="topic-emoji">📱</span>
+      <div class="topic-name">Technology</div>
+      <div class="topic-label">Tecnologia i xarxes</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="topic-card topic-health" onclick="openTopic('health')">
+      <span class="topic-emoji">🏥</span>
+      <div class="topic-name">Health</div>
+      <div class="topic-label">Salut i estil de vida</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="topic-card topic-edu" onclick="openTopic('edu')">
+      <span class="topic-emoji">🎓</span>
+      <div class="topic-name">Education</div>
+      <div class="topic-label">Educació i futur</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="topic-card topic-travel" onclick="openTopic('travel')">
+      <span class="topic-emoji">✈️</span>
+      <div class="topic-name">Travel</div>
+      <div class="topic-label">Viatges i cultures</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="topic-card topic-equal" onclick="openTopic('equal')">
+      <span class="topic-emoji">🤝</span>
+      <div class="topic-name">Equality</div>
+      <div class="topic-label">Igualtat i diversitat</div>
+      <div class="topic-progress-mini">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SONS SCREEN
+══════════════════════════════════ -->
+<div class="screen" id="soundsScreen">
+  <div style="padding:0 24px 100px;" id="sounds-content"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     PROGRÉS SCREEN
+══════════════════════════════════ -->
+<div class="screen" id="progressScreen">
+  <div style="padding:0 24px 100px;" id="progress-content"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     CONEIX-TE SCREEN
+══════════════════════════════════ -->
+<div class="screen" id="knowScreen">
+
+  <!-- INTRO -->
+  <div id="kyIntro">
+    <div class="ky-intro">
+      <span class="ky-intro-icon">🧠</span>
+      <h1>Coneix-te</h1>
+      <p>Identificar les teves dificultats no és trobar excuses — és tenir un mapa per evitar ensopegar o caure menys fort.</p>
+      <button class="start-btn" onclick="startQuiz()">Fer el qüestionari →</button>
+    </div>
+    <div style="padding: 24px;">
+      <div class="feature-row">
+        <span class="feature-icon">⏱️</span>
+        <div class="feature-text">
+          <strong>5 minuts</strong>
+          <span>10 preguntes senzilles, sense resposta correcta o incorrecta</span>
+        </div>
+      </div>
+      <div class="feature-row">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-text">
+          <strong>Privat i personal</strong>
+          <span>El resultat és per a tu. Ningú més el veu.</span>
+        </div>
+      </div>
+      <div class="feature-row">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-text">
+          <strong>Estratègies concretes</strong>
+          <span>Rebràs eines pràctiques per a les teves dificultats específiques</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="kyQuiz" style="display:none;">
+    <div class="quiz-container">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-step-label" id="quizStepLabel">Pregunta 1 de 10</div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill" style="width:10%"></div></div>
+      </div>
+      <div class="question-card">
+        <div class="question-num" id="questionNum">01</div>
+        <div class="question-text" id="questionText">...</div>
+      </div>
+      <div class="options-list" id="optionsList"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="kyResults" style="display:none;">
+    <div class="results-header">
+      <h2>El teu perfil d'aprenentatge</h2>
+      <p>Aquí tens les teves principals pedres — i com esquivar-les</p>
+    </div>
+    <div class="results-body">
+      <div class="strengths-box">
+        <h3>💪 Primer, les teves forces</h3>
+        <div class="strength-item"><span>✨</span><span>Tenir dislèxia no és ser menys intel·ligent — és que el teu cervell processa diferent.</span></div>
+        <div class="strength-item"><span>🎨</span><span>Els cervells dislèxics solen destacar en creativitat, visió global i resolució de problemes.</span></div>
+        <div class="strength-item"><span>🗣️</span><span>El teu punt fort serà el <strong>speaking</strong> i la comprensió oral — més naturals que l'escriptura.</span></div>
+      </div>
+      <div id="challengesList"></div>
+      <button class="redo-btn" onclick="restartQuiz()">🔄 Fer el qüestionari de nou</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════
+     TOPIC SCREEN
+══════════════════════════════════ -->
+<div class="screen" id="topicScreen">
+  <div class="topic-header" id="topicHeader">
+    <div class="topic-header-icon" id="topicEmoji">🌍</div>
+    <div class="topic-header-info">
+      <h2 id="topicTitle">Environment</h2>
+      <p id="topicSubtitle">5 activitats · B1–B2</p>
+    </div>
+  </div>
+  <div class="skills-tabs">
+    <button class="skill-tab active" onclick="switchTab('vocab', this)">📝 Vocabulary</button>
+    <button class="skill-tab" onclick="switchTab('grammar', this)">🔧 Grammar</button>
+    <button class="skill-tab" onclick="switchTab('reading', this)">📖 Reading</button>
+    <button class="skill-tab" onclick="switchTab('listening', this)">🎧 Listening</button>
+    <button class="skill-tab" onclick="switchTab('writing', this)">✏️ Writing</button>
+  </div>
+  <div class="skill-panel active" id="panel-vocab">
+    <div id="tip-vocab"></div>
+    <div id="vocab-content"></div>
+  </div>
+  <div class="skill-panel" id="panel-grammar">
+    <div id="tip-grammar"></div>
+    <div id="grammar-content"></div>
+  </div>
+  <div class="skill-panel" id="panel-reading">
+    <div id="tip-reading"></div>
+    <div id="reading-content"></div>
+  </div>
+  <div class="skill-panel" id="panel-listening">
+    <div id="tip-listening"></div>
+    <div id="listening-content"></div>
+  </div>
+  <div class="skill-panel" id="panel-writing">
+    <div id="tip-writing"></div>
+    <div id="writing-content"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="goHome()">
+    <span class="nav-icon">🏠</span><span class="nav-label">Temes</span>
+  </button>
+  <button class="nav-item" id="nav-know" onclick="openKnowYourself()">
+    <span class="nav-icon">🧠</span><span class="nav-label">Coneix-te</span>
+  </button>
+  <button class="nav-item" id="nav-progress" onclick="openProgress()">
+    <span class="nav-icon">📊</span><span class="nav-label">Progrés</span>
+  </button>
+  <button class="nav-item" id="nav-sheets">
+    <span class="nav-icon">🔖</span><span class="nav-label">Fitxes</span>
+  </button>
+</nav>
+
+<div id="xp-toast"><span class="xp-amt" id="xp-toast-amt">+10 XP</span><span id="xp-toast-label">Vocabulari</span></div>
+
+<script>
+/* ─── DATA ─── */
+const topics = {
+  env:    { emoji:'🌍', title:'Environment',  subtitle:'Medi ambient i canvi climàtic', accent:'#4CAF82' },
+  tech:   { emoji:'📱', title:'Technology',   subtitle:'Tecnologia i xarxes socials',   accent:'#5B9BD5' },
+  health: { emoji:'🏥', title:'Health',        subtitle:'Salut i estil de vida',          accent:'#E07B54' },
+  edu:    { emoji:'🎓', title:'Education',     subtitle:'Educació i futur laboral',       accent:'#9B6DC5' },
+  travel: { emoji:'✈️', title:'Travel',        subtitle:'Viatges i cultures del món',    accent:'#E6A817' },
+  equal:  { emoji:'🤝', title:'Equality',      subtitle:'Igualtat i diversitat',          accent:'#E05C8A' },
+};
+
+const questions = [
+  { text: 'Quan llegeixes un text en anglès, perds el lloc a la línia i has de tornar enrere?', areas: ['visual','visual'] },
+  { text: "Et confonens sovint amb l'ortografia de paraules angleses (p.ex. no saps si és believe o beleive)?", areas: ['ortho','ortho'] },
+  { text: 'A mig escriure una frase llarga, t\'oblides de com la volies acabar?', areas: ['memo','memo'] },
+  { text: 'La pronunciació d\'una paraula anglesa nova no t\'ajuda a saber com s\'escriu?', areas: ['phono','phono'] },
+  { text: 'Trigues més que els companys a acabar exercicis escrits o de lectura?', areas: ['speed','speed'] },
+  { text: 'Aprens vocabulari nou però al cap d\'uns dies l\'has oblidat tot i haver-lo repassat?', areas: ['memo','speed'] },
+  { text: 'Et costa distingir paraules que sonen igual o similar (their/there, it\'s/its, your/you\'re)?', areas: ['phono','ortho'] },
+  { text: 'Necessites rellegir una instrucció diverses vegades per entendre exactament el que et demana?', areas: ['visual','memo'] },
+  { text: 'Quan escrius en anglès, les paraules "sonen bé" dites en veu alta però estan mal escrites?', areas: ['ortho','phono'] },
+  { text: 'Et costa expressar per escrit una idea complexa, tot i tenir-la molt clara al cap?', areas: ['memo','speed'] },
+];
+
+const challenges = {
+  visual: {
+    emoji: '👁️',
+    name: 'Seguiment Visual',
+    desc: 'Perds el fil en textos llargs',
+    why: 'El teu cervell processa el text de forma no lineal — és molt comú en la dislèxia. No és un problema de visió, sinó de com el cervell organitza la informació visual.',
+    strategies: [
+      { icon: '📏', title: 'Usa una regla o el dit', tip: 'Posa un full blanc sota cada línia mentre llegeixes. Ajuda el cervell a no "saltar".' },
+      { icon: '🎨', title: 'Color overlay', tip: 'Una làmina de plàstic de color (blau o groc suau) damunt el text redueix el moviment visual.' },
+      { icon: '📱', title: 'Àudio primer', tip: 'Escolta el text mentre el llegeixes. El canal auditiu ajuda el canal visual a no perdre\'s.' },
+    ],
+    examTip: 'A l\'examen: subratlla la pregunta, llegeix el text, torna a la pregunta. Divideix la lectura en trossos petits.',
+  },
+  ortho: {
+    emoji: '🔤',
+    name: 'Ortografia',
+    desc: 'Escrius com sona, no com és',
+    why: 'L\'anglès té una de les ortografies més irregulars del món — "cough", "through", "though" sonen completament diferent tot i ser similars. Per a algú amb dislèxia, aprendre ortografia per regles fonètiques no funciona perquè les regles no es compleixen.',
+    strategies: [
+      { icon: '🖼️', title: 'Aprèn paraules com imatges', tip: 'Visualitza la paraula sencera, no lletra per lletra. Fes-te una imatge mental del seu "forma".' },
+      { icon: '🧩', title: 'Grup per patró visual', tip: 'Agrupa paraules que "s\'assemblen" (night, fight, light, right). La memòria visual treballa millor que la fonètica.' },
+      { icon: '✍️', title: 'Escriu-la 3 vegades', tip: 'No copies — tapa la paraula, escriu-la de memòria, comprova. Repeteix. L\'error actiu fixa millor.' },
+    ],
+    examTip: 'A l\'examen: si no saps l\'ortografia d\'una paraula, usa una sinònima que sí sàpigues escriure. No deixis el buit.',
+  },
+  memo: {
+    emoji: '🧠',
+    name: 'Memòria de Treball',
+    desc: 'Perds el fil a mig tasca',
+    why: 'La memòria de treball és com la "RAM" del cervell — la informació que tenim activa en un moment. En la dislèxia sovint és més limitada. Mentre descodifiques una paraula, pots perdre el context de la frase.',
+    strategies: [
+      { icon: '✏️', title: 'Pren notes mentre llegeixes', tip: 'Una paraula clau per paràgraf. No tot — una idea. Externalitza la memòria al paper.' },
+      { icon: '🔉', title: 'Llegeix en veu alta', tip: 'El canal auditiu + visual junts activen més recursos de memòria que sols un.' },
+      { icon: '📦', title: 'Divideix en trossos petits', tip: 'No intentis llegir o escriure llargs blocs. Para cada 2-3 frases i processa.' },
+    ],
+    examTip: 'A l\'examen: llegeix la pregunta ABANS del text. Saps que busques i la memòria de treball s\'activa millor.',
+  },
+  phono: {
+    emoji: '🎵',
+    name: 'Sons i Lletres',
+    desc: 'L\'anglès no sona com s\'escriu',
+    why: 'La consciència fonològica — connectar sons i lletres — és el nucli de la dislèxia. L\'anglès té ~44 sons però només 26 lletres, i les combinacions no segueixen regles clares. Això crea confusió constant.',
+    strategies: [
+      { icon: '🔊', title: 'Escolta primer, escriu després', tip: 'Per aprendre una paraula nova: escolta-la 3 vegades, repeteix-la en veu alta, llavors mira l\'escriptura.' },
+      { icon: '🧷', title: 'Ancles fonètics', tip: 'Associa cada so difícil a una paraula que ja coneixes. Ex: "th" sona com un "z" molt suau.' },
+      { icon: '📲', title: 'Text-to-speech sempre', tip: 'Per a qualsevol paraula nova, escolta la pronunciació real (Google Translate, Forvo). No et fies del que intuïts.' },
+    ],
+    examTip: 'A l\'examen oral o listening: si no entens una paraula, centra\'t en el context — les paraules al voltant et donaran el significat.',
+  },
+  speed: {
+    emoji: '⚡',
+    name: 'Velocitat de Processament',
+    desc: 'Necessites més temps',
+    why: 'El cervell dislèxic sovint triga més a processar text escrit perquè fa un pas extra de descodificació que els lectors típics ja automatitzen. No és lentitud — és un processament diferent.',
+    strategies: [
+      { icon: '⏰', title: 'Gestió del temps a l\'examen', tip: 'Calcula quant temps tens per cada secció ABANS de començar. Reading: llegeix preguntes primer.' },
+      { icon: '👁️', title: 'Skimming i scanning', tip: 'Aprèn a llegir "en diagonal" per trobar informació específica. No cal llegir paraula per paraula.' },
+      { icon: '🎯', title: 'Prioritza', tip: 'Si no tens temps per tot, respon primer el que saps segur. Torna als difícils al final.' },
+    ],
+    examTip: 'A Catalunya pots demanar temps addicional a l\'examen per dislèxia diagnosticada. Pregunta al teu centre.',
+  },
+};
+
+/* ─── NAVIGATION ─── */
+let currentScreen = 'home';
+let previousScreen = 'home';
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id + 'Screen').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navMap = { home: 'nav-home', know: 'nav-know', sounds: 'nav-home', progress: 'nav-progress' };
+  if (navMap[id]) document.getElementById(navMap[id]).classList.add('active');
+  previousScreen = currentScreen;
+  currentScreen = id;
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById('backBtn').style.display = 'none';
+  showScreen('home');
+}
+
+function navBack() {
+  if (currentScreen === 'topic')  { goHome(); return; }
+  if (currentScreen === 'know')   { goHome(); return; }
+  if (currentScreen === 'sounds')   { goHome(); return; }
+  if (currentScreen === 'progress') { goHome(); return; }
+  goHome();
+}
+
+function openKnowYourself() {
+  document.getElementById('backBtn').style.display = 'flex';
+  const saved = getSavedScores();
+  if (saved) {
+    showResults(saved);
+  } else {
+    document.getElementById('kyIntro').style.display = 'block';
+    document.getElementById('kyQuiz').style.display = 'none';
+    document.getElementById('kyResults').style.display = 'none';
+  }
+  showScreen('know');
+}
+
+function openTopic(id) {
+  const t = topics[id];
+  document.getElementById('topicEmoji').textContent    = t.emoji;
+  document.getElementById('topicTitle').textContent    = t.title;
+  document.getElementById('topicSubtitle').textContent = t.subtitle + ' · B1–B2';
+  document.getElementById('topicScreen').style.setProperty('--accent', t.accent);
+  document.getElementById('backBtn').style.display = 'flex';
+  renderProfileTips();
+  renderTopicContent(id);
+  switchTab('vocab', document.querySelector('.skill-tab'));
+  showScreen('topic');
+}
+
+function switchTab(panelId, btn) {
+  document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.skill-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + panelId).classList.add('active');
+}
+
+/* ─── QUIZ ─── */
+let currentQ = 0;
+let scores = { visual: 0, ortho: 0, memo: 0, phono: 0, speed: 0 };
+
+function startQuiz() {
+  currentQ = 0;
+  scores = { visual: 0, ortho: 0, memo: 0, phono: 0, speed: 0 };
+  document.getElementById('kyIntro').style.display = 'none';
+  document.getElementById('kyQuiz').style.display = 'block';
+  document.getElementById('kyResults').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quizStepLabel').textContent = `Pregunta ${currentQ + 1} de ${questions.length}`;
+  document.getElementById('quizBarFill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+  document.getElementById('questionNum').textContent = String(currentQ + 1).padStart(2, '0');
+  document.getElementById('questionText').textContent = q.text;
+
+  const opts = [
+    { label: 'Gairebé mai', value: 0 },
+    { label: 'De vegades', value: 1 },
+    { label: 'Sovint o sempre', value: 2 },
+  ];
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  opts.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = o.label;
+    btn.onclick = () => selectOption(btn, o.value);
+    list.appendChild(btn);
+  });
+}
+
+function selectOption(btn, value) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const q = questions[currentQ];
+  q.areas.forEach(area => { scores[area] = (scores[area] || 0) + value; });
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      saveScores(scores);
+      renderProfileTips();
+      showResults(scores);
+    }
+  }, 320);
+}
+
+function saveScores(s) {
+  try { localStorage.setItem('ky_scores', JSON.stringify(s)); } catch(e) {}
+}
+function getSavedScores() {
+  try { const d = localStorage.getItem('ky_scores'); return d ? JSON.parse(d) : null; } catch(e) { return null; }
+}
+
+function showResults(s) {
+  document.getElementById('kyIntro').style.display = 'none';
+  document.getElementById('kyQuiz').style.display = 'none';
+  document.getElementById('kyResults').style.display = 'block';
+
+  const sorted = Object.entries(s)
+    .sort((a, b) => b[1] - a[1])
+    .filter(([, v]) => v > 0);
+
+  const top = sorted.slice(0, 3);
+
+  const container = document.getElementById('challengesList');
+  container.innerHTML = '';
+
+  if (top.length === 0) {
+    container.innerHTML = '<div class="coming-soon"><div class="coming-soon-icon">🌟</div><h3>Excel·lent!</h3><p>No has identificat dificultats importants. Continua explorant els temes!</p></div>';
+    return;
+  }
+
+  top.forEach(([key], i) => {
+    const c = challenges[key];
+    const card = document.createElement('div');
+    card.className = 'challenge-card' + (i === 0 ? ' open' : '');
+    card.innerHTML = `
+      <div class="challenge-header" onclick="toggleChallenge(this.parentElement)">
+        <span class="challenge-emoji">${c.emoji}</span>
+        <div>
+          <div class="challenge-name">${c.name}</div>
+          <div class="challenge-desc">${c.desc}</div>
+        </div>
+        <span class="challenge-toggle">▼</span>
+      </div>
+      <div class="challenge-body">
+        <div class="why-box"><p>💡 <strong>Per què passa?</strong> ${c.why}</p></div>
+        <div class="strategies-title">Estratègies per a tu</div>
+        ${c.strategies.map(str => `
+          <div class="strategy-item">
+            <span class="strategy-icon">${str.icon}</span>
+            <div class="strategy-text">
+              <strong>${str.title}</strong>
+              <span>${str.tip}</span>
+            </div>
+          </div>
+        `).join('')}
+        <div class="exam-tip">
+          <div class="exam-tip-label">🎯 Consell per a l'examen</div>
+          <p>${c.examTip}</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleChallenge(card) {
+  card.classList.toggle('open');
+}
+
+function restartQuiz() {
+  try { localStorage.removeItem('ky_scores'); } catch(e) {}
+  startQuiz();
+}
+
+/* ─── TOPIC CONTENT ROUTER ─── */
+let activeTopic = null;
+
+function renderTopicContent(id) {
+  activeTopic = id;
+  if (id === 'env') {
+    renderEnvVocab();
+    renderEnvGrammar();
+    renderEnvReading();
+    renderEnvListening();
+    renderEnvWriting();
+  } else {
+    setComingSoonPanel('vocab', '📝 Vocabulary');
+    setComingSoonPanel('grammar', '🔧 Grammar');
+    setComingSoonPanel('reading', '📖 Reading');
+    setComingSoonPanel('listening', '🎧 Listening');
+    setComingSoonPanel('writing', '✏️ Writing');
+  }
+}
+
+function setComingSoonPanel(skill, label) {
+  const el = document.getElementById(skill === 'vocab' ? 'vocab-content' : 'panel-' + skill);
+  if (!el) return;
+  const wrap = skill === 'vocab' ? el : el.querySelector('.panel-content') || el;
+  wrap.innerHTML = `<div style="padding:0 24px 32px"><div class="coming-soon"><div class="coming-soon-icon">🚧</div><h3>Pròximament</h3><p>${label} per a aquest tema s'està preparant.</p></div></div>`;
+}
+
+/* ─── ENVIRONMENT VOCABULARY ─── */
+const envVocab = [
+  { word:'climate change',      ph:'KLAI-mat cheynj',       em:'🌡️', tr:'canvi climàtic',       ex:'Climate change is making summers hotter every year.',           exCA:'El canvi climàtic fa els estius cada vegada més calorosos.' },
+  { word:'global warming',      ph:'GLOH-bal WOR-ming',      em:'🌍', tr:'escalfament global',    ex:'Global warming is caused mainly by burning fossil fuels.',      exCA:'L\'escalfament global és causat principalment pels combustibles fòssils.' },
+  { word:'greenhouse effect',   ph:'GRIN-haws i-FEKT',      em:'🏭', tr:'efecte hivernacle',     ex:'The greenhouse effect traps heat in the atmosphere.',           exCA:'L\'efecte hivernacle atrapa la calor a l\'atmosfera.' },
+  { word:'carbon footprint',    ph:'KAR-bon FOOT-print',    em:'👣', tr:'petjada de carboni',    ex:'Flying has a very large carbon footprint.',                     exCA:'Volar en avió té una petjada de carboni molt gran.' },
+  { word:'renewable energy',    ph:'ri-NYOO-a-bol EN-or-ji', em:'☀️', tr:'energia renovable',    ex:'Solar and wind are forms of renewable energy.',                 exCA:'L\'energia solar i eòlica són formes d\'energia renovable.' },
+  { word:'fossil fuels',        ph:'FOS-ol fyoolz',          em:'⛽', tr:'combustibles fòssils',  ex:'We need to stop depending on fossil fuels like oil and gas.',   exCA:'Hem de deixar de dependre dels combustibles fòssils com el petroli.' },
+  { word:'deforestation',       ph:'di-for-os-TAY-shon',    em:'🌳', tr:'desforestació',         ex:'Deforestation in the Amazon is destroying animal habitats.',    exCA:'La desforestació a l\'Amazones destrueix hàbitats animals.' },
+  { word:'biodiversity',        ph:'bai-oh-di-VOR-si-ti',   em:'🦋', tr:'biodiversitat',         ex:'Biodiversity is essential for healthy ecosystems.',             exCA:'La biodiversitat és essencial per als ecosistemes saludables.' },
+  { word:'pollution',           ph:'po-LOO-shon',            em:'🏗️', tr:'contaminació',          ex:'Air pollution in big cities causes serious health problems.',    exCA:'La contaminació de l\'aire a les grans ciutats causa problemes de salut.' },
+  { word:'recycling',           ph:'ri-SAI-kling',           em:'♻️', tr:'reciclatge',            ex:'Recycling reduces the amount of waste sent to landfill.',       exCA:'El reciclatge redueix la quantitat de residus abocats.' },
+  { word:'sustainability',      ph:'sos-tayn-o-BIL-i-ti',   em:'🌱', tr:'sostenibilitat',        ex:'Sustainability means meeting our needs without harming the future.', exCA:'La sostenibilitat significa satisfer les nostres necessitats sense perjudicar el futur.' },
+  { word:'emissions',           ph:'i-MISH-onz',             em:'💨', tr:'emissions',             ex:'Carbon emissions from transport are still too high.',           exCA:'Les emissions de carboni del transport encara són massa altes.' },
+  { word:'drought',             ph:'drawt',                  em:'🏜️', tr:'sequera',               ex:'Drought is becoming more frequent in southern Europe.',         exCA:'La sequera és cada vegada més freqüent al sud d\'Europa.' },
+  { word:'flood',               ph:'flud',                   em:'🌊', tr:'inundació',             ex:'Heavy rains caused severe floods across the region.',           exCA:'Les pluges intenses van causar greus inundacions a la regió.' },
+  { word:'endangered species',  ph:'en-DAYN-jord SPEE-sheez',em:'🐘', tr:'espècie en perill',    ex:'Many endangered species could disappear by 2050.',             exCA:'Moltes espècies en perill podrien desaparèixer abans del 2050.' },
+];
+
+let fcIdx = 0;
+let fcKnown = new Set();
+let fcPractice = new Set();
+let fcFlipped = false;
+
+function renderEnvVocab() {
+  fcIdx = 0; fcKnown = new Set(); fcPractice = new Set(); fcFlipped = false;
+  const el = document.getElementById('vocab-content');
+  el.innerHTML = `<div class="fc-wrap" id="fc-wrap">
+    <div class="fc-topbar">
+      <span class="fc-counter" id="fc-counter">1 / ${envVocab.length}</span>
+      <div class="fc-dots" id="fc-dots"></div>
+    </div>
+    <div class="fc-scene" id="fc-scene" onclick="flipCard()">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-front">
+          <div class="fc-emoji" id="fc-emoji"></div>
+          <div class="fc-word" id="fc-word"></div>
+          <div class="fc-phonetic" id="fc-phonetic"></div>
+          <button class="fc-speak-btn" onclick="event.stopPropagation();speakWord()">🔊 Escolta</button>
+          <div class="fc-hint">Toca per veure la traducció →</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-translation" id="fc-translation"></div>
+          <div class="fc-example" id="fc-example"></div>
+          <div class="fc-example-ca" id="fc-example-ca"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions" id="fc-actions" style="display:none;">
+      <button class="fc-btn fc-btn-practice" onclick="markCard(false)">🔁 La repasso</button>
+      <button class="fc-btn fc-btn-know" onclick="markCard(true)">✓ Ja la sé</button>
+    </div>
+    <div class="fc-nav">
+      <button class="fc-nav-btn" onclick="prevCard()">←</button>
+      <button class="fc-nav-btn" onclick="nextCard()">→</button>
+    </div>
+  </div>`;
+  renderFcCard();
+  renderFcDots();
+}
+
+function renderFcCard() {
+  const v = envVocab[fcIdx];
+  document.getElementById('fc-emoji').textContent = v.em;
+  document.getElementById('fc-word').textContent = v.word;
+  document.getElementById('fc-phonetic').textContent = v.ph;
+  document.getElementById('fc-translation').textContent = v.tr;
+  document.getElementById('fc-example').textContent = '"' + v.ex + '"';
+  document.getElementById('fc-example-ca').textContent = v.exCA;
+  document.getElementById('fc-counter').textContent = (fcIdx+1) + ' / ' + envVocab.length;
+  const card = document.getElementById('fc-card');
+  if (card) { card.classList.remove('flipped'); fcFlipped = false; }
+  const actions = document.getElementById('fc-actions');
+  if (actions) actions.style.display = 'none';
+}
+
+function renderFcDots() {
+  const dots = document.getElementById('fc-dots');
+  if (!dots) return;
+  dots.innerHTML = envVocab.map((_, i) => {
+    let cls = 'fc-dot';
+    if (i === fcIdx) cls += ' current';
+    else if (fcKnown.has(i)) cls += ' known';
+    else if (fcPractice.has(i)) cls += ' practice';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function flipCard() {
+  const card = document.getElementById('fc-card');
+  if (!card) return;
+  fcFlipped = !fcFlipped;
+  card.classList.toggle('flipped', fcFlipped);
+  const actions = document.getElementById('fc-actions');
+  if (actions) actions.style.display = fcFlipped ? 'flex' : 'none';
+}
+
+function markCard(known) {
+  if (known) {
+    fcKnown.add(fcIdx); fcPractice.delete(fcIdx);
+    const wordId = 'env_' + fcIdx;
+    const mastered = getMastered();
+    if (!mastered.includes(wordId)) { mastered.push(wordId); saveMastered(mastered); }
+  } else {
+    fcPractice.add(fcIdx); fcKnown.delete(fcIdx);
+  }
+  renderFcDots();
+  setTimeout(() => {
+    if (fcIdx < envVocab.length - 1) { fcIdx++; renderFcCard(); renderFcDots(); }
+    else showFcComplete();
+  }, 280);
+}
+
+function nextCard() { if (fcIdx < envVocab.length-1) { fcIdx++; renderFcCard(); renderFcDots(); } }
+function prevCard() { if (fcIdx > 0) { fcIdx--; renderFcCard(); renderFcDots(); } }
+
+function speakWord() {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(envVocab[fcIdx].word);
+  utt.lang = 'en-GB'; utt.rate = 0.82;
+  speechSynthesis.speak(utt);
+}
+
+function showFcComplete() {
+  const known = fcKnown.size;
+  const total = envVocab.length;
+  document.getElementById('fc-wrap').innerHTML = `
+    <div class="fc-complete">
+      <div style="font-size:48px;margin-bottom:12px">${known >= total*0.8 ? '🌟' : '💪'}</div>
+      <h3>${known >= total*0.8 ? 'Excel·lent!' : 'Bon treball!'}</h3>
+      <p>Has marcat <strong>${known} de ${total}</strong> paraules com apreses.<br>
+      ${fcPractice.size > 0 ? `Tens <strong>${fcPractice.size}</strong> paraula${fcPractice.size>1?'es':''} per repassar.` : 'Totes dominades! 🎉'}</p>
+      <button class="fc-restart-btn" onclick="renderEnvVocab()">🔁 Tornar a repassar</button>
+      <button class="fc-quiz-btn" onclick="startVocabQuiz()">🎮 Fer el test</button>
+    </div>`;
+}
+
+/* ─── VOCABULARY QUIZ ─── */
+let quizIdx = 0;
+let quizScore = 0;
+let quizWords = [];
+
+function startVocabQuiz() {
+  quizWords = [...envVocab].sort(() => Math.random() - 0.5).slice(0, 10);
+  quizIdx = 0; quizScore = 0;
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if (quizIdx >= quizWords.length) { showQuizScore(); return; }
+  const correct = quizWords[quizIdx];
+  const others = envVocab.filter(v => v.word !== correct.word)
+    .sort(() => Math.random()-.5).slice(0,3);
+  const opts = [...others, correct].sort(() => Math.random()-.5);
+
+  document.getElementById('vocab-content').innerHTML = `
+    <div class="fc-wrap">
+      <div class="fc-topbar">
+        <span class="fc-counter">${quizIdx+1} / ${quizWords.length}</span>
+        <span style="font-size:13px;color:var(--text-light)">Test de vocabulari</span>
+      </div>
+      <div class="quiz-q-card">
+        <div style="font-size:36px;text-align:center;margin-bottom:8px">${correct.em}</div>
+        <div class="quiz-q-word">${correct.word}</div>
+        <div class="quiz-opts">
+          ${opts.map(o => `<button class="quiz-opt" onclick="checkQuizOpt(this,'${o.tr}','${correct.tr}')">${o.tr}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function checkQuizOpt(btn, chosen, correct) {
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+  if (chosen === correct) { btn.classList.add('correct'); quizScore++; }
+  else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt').forEach(b => { if (b.textContent.trim() === correct) b.classList.add('correct'); });
+  }
+  setTimeout(() => { quizIdx++; renderQuizQ(); }, 900);
+}
+
+function showQuizScore() {
+  const pct = Math.round(quizScore/quizWords.length*100);
+  document.getElementById('vocab-content').innerHTML = `
+    <div class="fc-wrap">
+      <div class="quiz-score">
+        <div class="score-num">${quizScore}/${quizWords.length}</div>
+        <p>${pct >= 80 ? '🌟 Fantàstic! Domini excel·lent.' : pct >= 60 ? '💪 Bon resultat! Continua repasant les que has fallat.' : '📚 Segueix practicant. Les flashcards t\'ajudaran!'}</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+          <button class="fc-restart-btn" onclick="renderEnvVocab()">🃏 Flashcards</button>
+          <button class="fc-quiz-btn" onclick="startVocabQuiz()">🔁 Repetir test</button>
+        </div>
+      </div>
+    </div>`;
+  const vs = getVocabScores();
+  vs.push({ date: todayStr(), score: quizScore, total: quizWords.length });
+  saveVocabScores(vs);
+  awardXP(5 + quizScore * 2, 'Vocabulari · Environment', 'env_vocab');
+}
+
+/* ─── ENVIRONMENT GRAMMAR: PASSIVE VOICE ─── */
+const grammarExercises = [
+  { active:'Every year, humans cut down millions of trees.',         blank:'Every year, millions of trees _____ by humans.',          answer:'are cut down',         hint:'Present Simple → are + past participle' },
+  { active:'Scientists have discovered microplastics in human blood.', blank:'Microplastics _____ in human blood.',                   answer:'have been discovered', hint:'Present Perfect → have/has been + past participle' },
+  { active:'Rising temperatures are destroying coral reefs.',        blank:'Coral reefs _____ by rising temperatures.',               answer:'are being destroyed',  hint:'Present Continuous → are/is being + past participle' },
+  { active:'Governments will introduce new environmental laws.',     blank:'New environmental laws _____ by governments.',           answer:'will be introduced',   hint:'Future → will be + past participle' },
+  { active:'The factory has polluted the river for years.',          blank:'The river _____ by the factory for years.',              answer:'has been polluted',    hint:'Present Perfect → has/have been + past participle' },
+];
+
+let grAnswered = {};
+
+function renderEnvGrammar() {
+  grAnswered = {};
+  const el = document.getElementById('grammar-content');
+  el.innerHTML = `<div class="gr-wrap">
+    <div class="gr-title">🔧 Passive Voice</div>
+    <div class="gr-subtitle">La veu passiva és essencial per llegir i escriure sobre medi ambient.</div>
+
+    <div class="gr-box">
+      <h4>📐 Com es forma?</h4>
+      <div class="gr-formula">
+        <span class="gr-s">Subject</span> + <span class="gr-b">to be</span> + <span class="gr-p">past participle</span>
+      </div>
+      <div class="gr-ex">
+        <div class="gr-ex-row"><span class="gr-label gr-s">Activa</span><span class="gr-sent">Humans <strong>destroy</strong> forests.</span></div>
+        <div class="gr-arrow">↓</div>
+        <div class="gr-ex-row"><span class="gr-label gr-p">Passiva</span><span class="gr-sent">Forests <span class="gr-b">are</span> <span class="gr-p">destroyed</span> (by humans).</span></div>
+      </div>
+    </div>
+
+    <div class="gr-box">
+      <h4>⏱️ Els temps més importants</h4>
+      <div class="gr-tenses">
+        <div class="gr-tense-row">
+          <div class="gr-tense-top"><span class="gr-tense-name">Present Simple</span><span class="gr-tense-form"><span class="gr-b">is/are</span> + <span class="gr-p">past participle</span></span></div>
+          <div class="gr-tense-example">🌍 Forests <span class="gr-b">are</span> <span class="gr-p">destroyed</span> every day.</div>
+        </div>
+        <div class="gr-tense-row">
+          <div class="gr-tense-top"><span class="gr-tense-name">Pres. Continuous</span><span class="gr-tense-form"><span class="gr-b">is/are being</span> + <span class="gr-p">past participle</span></span></div>
+          <div class="gr-tense-example">🌊 The ocean <span class="gr-b">is being</span> <span class="gr-p">polluted</span> right now.</div>
+        </div>
+        <div class="gr-tense-row">
+          <div class="gr-tense-top"><span class="gr-tense-name">Present Perfect</span><span class="gr-tense-form"><span class="gr-b">has/have been</span> + <span class="gr-p">past participle</span></span></div>
+          <div class="gr-tense-example">🐘 Many species <span class="gr-b">have been</span> <span class="gr-p">lost</span> forever.</div>
+        </div>
+        <div class="gr-tense-row">
+          <div class="gr-tense-top"><span class="gr-tense-name">Future</span><span class="gr-tense-form"><span class="gr-b">will be</span> + <span class="gr-p">past participle</span></span></div>
+          <div class="gr-tense-example">📋 New laws <span class="gr-b">will be</span> <span class="gr-p">introduced</span> next year.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gr-box">
+      <h4>💡 Per a què serveix?</h4>
+      <div class="gr-ex" style="color:var(--text-light);font-size:14px;line-height:1.7">
+        S'usa quan <strong>no sabem qui fa l'acció</strong>, o quan <strong>l'acció és més important que qui la fa</strong>.<br>
+        És molt freqüent en textos científics, periodístics i mediambientals.
+      </div>
+    </div>
+
+    <div class="gr-ex-section">
+      <div class="gr-ex-title">✏️ Exercicis — transforma a passiva</div>
+      ${grammarExercises.map((ex, i) => `
+        <div class="gr-exercise" id="gr-ex-${i}">
+          <div class="gr-ex-num">Exercici ${i+1} de ${grammarExercises.length}</div>
+          <div class="gr-ex-sentence" style="color:var(--text-light);font-size:13px;margin-bottom:6px">➤ Activa: <em>${ex.active}</em></div>
+          <div class="gr-ex-sentence">${ex.blank.replace('_____', '<span style="color:var(--primary);font-weight:700">_____</span>')}</div>
+          <input class="gr-input" id="gr-inp-${i}" placeholder="Escriu la forma passiva..." oninput="grHideHint(${i})">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <button class="gr-check-btn" onclick="checkGrammar(${i})">Comprovar</button>
+            <button style="background:none;border:none;font-family:'Lexend',sans-serif;font-size:13px;color:var(--text-light);cursor:pointer;padding:4px 8px;" onclick="showGrHint(${i})">💡 Pista</button>
+          </div>
+          <div class="gr-feedback" id="gr-fb-${i}"></div>
+          <div style="font-size:12px;color:#9B6DC5;display:none;margin-top:6px" id="gr-hint-${i}">💡 ${ex.hint}</div>
+        </div>
+      `).join('')}
+      <div id="gr-score" style="display:none;text-align:center;padding:20px 0">
+        <div style="font-size:40px;font-weight:700;color:var(--primary)" id="gr-score-num"></div>
+        <div style="font-size:14px;color:var(--text-light);margin-top:6px" id="gr-score-msg"></div>
+        <div class="gr-score-bar"><div class="gr-score-fill" id="gr-score-fill"></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function checkGrammar(i) {
+  const inp = document.getElementById('gr-inp-' + i);
+  const fb  = document.getElementById('gr-fb-' + i);
+  const box = document.getElementById('gr-ex-' + i);
+  const val = inp.value.trim().toLowerCase();
+  const ans = grammarExercises[i].answer.toLowerCase();
+  if (val === ans) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    box.classList.add('correct'); box.classList.remove('wrong');
+    fb.textContent = '✓ Correcte!'; fb.className = 'gr-feedback ok';
+    inp.disabled = true;
+    grAnswered[i] = true;
+    grCheckComplete();
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    box.classList.add('wrong'); box.classList.remove('correct');
+    fb.textContent = '✗ Torna-ho a intentar. Mira la pista si cal.';
+    fb.className = 'gr-feedback err';
+  }
+}
+
+function showGrHint(i) { document.getElementById('gr-hint-' + i).style.display = 'block'; }
+function grHideHint(i) {
+  const box = document.getElementById('gr-ex-' + i);
+  box.classList.remove('wrong');
+  document.getElementById('gr-inp-'+i).classList.remove('wrong');
+  document.getElementById('gr-fb-'+i).textContent = '';
+}
+
+function grCheckComplete() {
+  if (Object.keys(grAnswered).length < grammarExercises.length) return;
+  const score = Object.values(grAnswered).filter(Boolean).length;
+  const pct = Math.round(score / grammarExercises.length * 100);
+  const scoreEl = document.getElementById('gr-score');
+  scoreEl.style.display = 'block';
+  document.getElementById('gr-score-num').textContent = score + '/' + grammarExercises.length;
+  document.getElementById('gr-score-msg').textContent = pct === 100 ? '🌟 Perfecte! Domini total de la veu passiva.' : pct >= 60 ? '💪 Bon treball! Repassa els que has fallat.' : '📚 Segueix practicant. La passiva es fa servir molt als exàmens.';
+  document.getElementById('gr-score-fill').style.width = pct + '%';
+  scoreEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  awardXP(10 + score * 2, 'Gramàtica · Environment', 'env_grammar');
+}
+
+/* ─── ENVIRONMENT READING ─── */
+const readingText = [
+  { n:1, text:`Every year, millions of tons of <span class="rd-highlight" title="residus plàstics">plastic waste</span> enter our oceans. This <span class="rd-highlight" title="contaminació">pollution</span> is damaging marine ecosystems and threatening the survival of thousands of species.` },
+  { n:2, text:`Plastic takes hundreds of years to decompose. Instead, it breaks into tiny pieces called microplastics. These particles are now found everywhere — from the deepest ocean trenches to Arctic ice. Scientists have discovered microplastics in fish, in drinking water, and even in human blood.` },
+  { n:3, text:`The consequences are serious. Sea turtles mistake plastic bags for jellyfish and eat them. Seabirds feed plastic to their chicks, who then die of starvation. Coral reefs, which support 25% of all marine life, are being <span class="rd-highlight" title="destruïts">destroyed</span> by <span class="rd-highlight" title="contaminació">pollution</span> and rising temperatures.` },
+  { n:4, text:`However, there are reasons for hope. Many countries have banned single-use plastics. Innovative companies are developing <span class="rd-highlight" title="que es descompon naturalment">biodegradable</span> alternatives. And millions of young people around the world are demanding urgent action from their governments.` },
+  { n:5, text:`The ocean cannot wait. The decisions we make today will determine the future of our planet.` },
+];
+
+const readingQuestions = [
+  {
+    type:'tf', label:'True / False',
+    q:'Microplastics are only found in ocean water.',
+    answer: false,
+    explanation:'FALSE — the text says microplastics are found "everywhere": in fish, drinking water, human blood, and Arctic ice.'
+  },
+  {
+    type:'vocab', label:'Vocabulary in context',
+    q:'Find a word in paragraph 4 that means "able to break down naturally".',
+    answer:'biodegradable',
+    explanation:'The word is <strong>biodegradable</strong>. It describes alternatives to plastic that can decompose naturally.'
+  },
+  {
+    type:'open', label:'Comprehension',
+    q:'According to paragraph 3, what happens to TWO different animals because of plastic pollution?',
+    answer:'Sea turtles eat plastic bags, mistaking them for jellyfish. Seabirds feed plastic to their chicks, which then die of starvation.'
+  },
+  {
+    type:'open', label:'Global understanding',
+    q:'What THREE positive developments does the writer mention in paragraph 4?',
+    answer:'1) Countries have banned single-use plastics. 2) Companies are creating biodegradable alternatives. 3) Young people are demanding action from governments.'
+  },
+];
+
+let rdPlaying = false;
+let rdUtterance = null;
+
+function renderEnvReading() {
+  const el = document.getElementById('reading-content');
+  el.innerHTML = `<div class="rd-wrap">
+    <div class="rd-header">
+      <div class="rd-title-block">
+        <h3>🌊 The Plastic Problem</h3>
+        <p>Nivell B1–B2 · ~200 paraules</p>
+      </div>
+      <button class="rd-audio-btn" id="rd-audio-btn" onclick="toggleReadingAudio()">🔊 Escolta</button>
+    </div>
+    <div class="rd-text-box" id="rd-text-box">
+      ${readingText.map(p => `<p><span class="rd-p-num">[${p.n}]</span>${p.text}</p>`).join('')}
+    </div>
+    <div class="rd-q-title">❓ Preguntes de comprensió</div>
+    ${readingQuestions.map((q,i) => renderReadingQ(q,i)).join('')}
+  </div>`;
+}
+
+function renderReadingQ(q, i) {
+  if (q.type === 'tf') return `
+    <div class="rd-question" id="rd-q-${i}">
+      <div class="rd-q-label">${q.label}</div>
+      <div class="rd-q-text">${q.q}</div>
+      <div class="rd-tf-btns">
+        <button class="rd-tf-btn" onclick="checkTF(${i}, true)">TRUE</button>
+        <button class="rd-tf-btn" onclick="checkTF(${i}, false)">FALSE</button>
+      </div>
+      <div class="rd-answer-box" id="rd-ans-${i}"></div>
+    </div>`;
+  if (q.type === 'vocab') return `
+    <div class="rd-question" id="rd-q-${i}">
+      <div class="rd-q-label">${q.label}</div>
+      <div class="rd-q-text">${q.q}</div>
+      <input class="rd-open-input" style="min-height:44px;resize:none;" id="rd-inp-${i}" placeholder="Escriu la paraula aquí...">
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="rd-show-ans" onclick="checkVocabQ(${i})">Comprovar</button>
+      </div>
+      <div class="rd-answer-box" id="rd-ans-${i}"></div>
+    </div>`;
+  return `
+    <div class="rd-question" id="rd-q-${i}">
+      <div class="rd-q-label">${q.label}</div>
+      <div class="rd-q-text">${q.q}</div>
+      <textarea class="rd-open-input" id="rd-inp-${i}" placeholder="Escriu la teva resposta en anglès..."></textarea>
+      <button class="rd-show-ans" onclick="showReadingAnswer(${i})">Veure resposta model</button>
+      <div class="rd-answer-box" id="rd-ans-${i}"></div>
+    </div>`;
+}
+
+function checkTF(i, chosen) {
+  const q = readingQuestions[i];
+  const box = document.getElementById('rd-q-' + i);
+  const btns = box.querySelectorAll('.rd-tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const correct = chosen === q.answer;
+  btns[chosen ? 0 : 1].classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) btns[chosen ? 1 : 0].classList.add('correct');
+  box.classList.add(correct ? 'correct' : 'wrong');
+  const ans = document.getElementById('rd-ans-' + i);
+  ans.innerHTML = (correct ? '✓ ' : '✗ ') + q.explanation;
+  ans.style.display = 'block';
+}
+
+function checkVocabQ(i) {
+  const q = readingQuestions[i];
+  const inp = document.getElementById('rd-inp-' + i);
+  const val = inp.value.trim().toLowerCase();
+  const correct = val === q.answer.toLowerCase();
+  const box = document.getElementById('rd-q-' + i);
+  box.classList.add(correct ? 'correct' : 'wrong');
+  inp.disabled = true;
+  const ans = document.getElementById('rd-ans-' + i);
+  ans.innerHTML = correct ? '✓ Correcte! ' + q.explanation : `✗ La paraula correcta és: <strong>${q.answer}</strong>. ${q.explanation}`;
+  ans.style.display = 'block';
+}
+
+function showReadingAnswer(i) {
+  const ans = document.getElementById('rd-ans-' + i);
+  ans.innerHTML = '📝 Resposta model: ' + readingQuestions[i].answer;
+  ans.style.display = 'block';
+  if (i === readingQuestions.length - 1) awardXP(20, 'Lectura · Environment', 'env_reading');
+}
+
+function toggleReadingAudio() {
+  if (!window.speechSynthesis) return;
+  if (rdPlaying) {
+    speechSynthesis.cancel(); rdPlaying = false;
+    document.getElementById('rd-audio-btn').textContent = '🔊 Escolta';
+    document.getElementById('rd-audio-btn').classList.remove('playing');
+    return;
+  }
+  const plainText = readingText.map(p => p.text.replace(/<[^>]+>/g,'')).join(' ');
+  rdUtterance = new SpeechSynthesisUtterance(plainText);
+  rdUtterance.lang = 'en-GB'; rdUtterance.rate = 0.82;
+  rdUtterance.onend = () => {
+    rdPlaying = false;
+    const btn = document.getElementById('rd-audio-btn');
+    if (btn) { btn.textContent = '🔊 Escolta'; btn.classList.remove('playing'); }
+  };
+  speechSynthesis.speak(rdUtterance);
+  rdPlaying = true;
+  document.getElementById('rd-audio-btn').textContent = '⏹ Parar';
+  document.getElementById('rd-audio-btn').classList.add('playing');
+}
+
+/* ─── ENVIRONMENT LISTENING ─── */
+const listeningScript = [
+  "Today we're talking about renewable energy. The sun, the wind, and the water around us can all be used to produce clean electricity.",
+  "Solar panels are now cheaper than ever. In many countries, it costs less to build a new solar farm than to keep running an old coal power plant.",
+  "Wind energy is growing fast too. Giant wind turbines can be seen across Europe's countryside and offshore in the sea.",
+  "The good news is that renewable energy is creating jobs. In fact, more people now work in solar energy in the United States than in coal mining.",
+  "However, there is still a challenge: storage. The sun doesn't always shine and the wind doesn't always blow. Scientists are working hard to develop better batteries to store the energy we produce.",
+  "The transition to clean energy won't happen overnight, but the direction is clear — and there's no turning back."
+];
+
+const listeningQuestions = [
+  { type:'tf',   q:'Solar energy is now more expensive than coal.',              answer:false, explanation:'FALSE — the text says solar farms now cost LESS than running old coal plants.' },
+  { type:'open', q:'What is described as the main challenge for renewable energy?', answer:'Storage — the sun and wind are not constant, so we need better batteries to store energy.' },
+  { type:'tf',   q:'More people in the USA work in coal mining than in solar energy.', answer:false, explanation:'FALSE — the text says more people now work in solar energy than in coal mining.' },
+];
+
+let lsPlaying = false;
+let lsUtt = null;
+let lsRate = 1;
+let lsTranscriptVisible = false;
+let lsTimerInterval = null;
+let lsDuration = 0;
+let lsElapsed = 0;
+
+function renderEnvListening() {
+  const el = document.getElementById('listening-content');
+  el.innerHTML = `<div class="ls-wrap">
+    <div class="ls-player">
+      <div class="ls-player-title">🎧 Listening · Medi Ambient</div>
+      <div class="ls-player-track">Renewable Energy: The Future is Now</div>
+      <div class="ls-controls">
+        <button class="ls-play-btn" id="ls-play-btn" onclick="toggleListening()">▶</button>
+        <div class="ls-progress-wrap">
+          <div class="ls-progress-bar"><div class="ls-progress-fill" id="ls-progress-fill"></div></div>
+          <div class="ls-time" id="ls-time">0:00</div>
+        </div>
+      </div>
+      <div class="ls-speed-btns">
+        <span style="font-size:12px;opacity:.7;margin-right:4px">Velocitat:</span>
+        <button class="ls-speed-btn" onclick="setLsRate(0.75,this)">0.75×</button>
+        <button class="ls-speed-btn active" onclick="setLsRate(1,this)">1×</button>
+        <button class="ls-speed-btn" onclick="setLsRate(1.25,this)">1.25×</button>
+      </div>
+    </div>
+
+    <div class="ls-transcript-note">
+      💡 Consell: usar el transcript mentre escoltes és una estratègia vàlida, no és trampa.
+    </div>
+    <button class="ls-transcript-toggle" id="ls-tr-btn" onclick="toggleLsTranscript()">
+      📄 Mostra el transcript
+    </button>
+    <div class="ls-transcript-box" id="ls-transcript">
+      ${listeningScript.map(p => `<p>${p}</p>`).join('')}
+    </div>
+
+    <div class="rd-q-title">❓ Preguntes de comprensió</div>
+    ${listeningQuestions.map((q,i) => renderLsQ(q,i)).join('')}
+  </div>`;
+  lsPlaying = false; lsRate = 1; lsTranscriptVisible = false;
+}
+
+function renderLsQ(q, i) {
+  if (q.type === 'tf') return `
+    <div class="rd-question" id="ls-q-${i}">
+      <div class="rd-q-label">True / False</div>
+      <div class="rd-q-text">${q.q}</div>
+      <div class="rd-tf-btns">
+        <button class="rd-tf-btn" onclick="checkLsTF(${i},true)">TRUE</button>
+        <button class="rd-tf-btn" onclick="checkLsTF(${i},false)">FALSE</button>
+      </div>
+      <div class="rd-answer-box" id="ls-ans-${i}"></div>
+    </div>`;
+  return `
+    <div class="rd-question" id="ls-q-${i}">
+      <div class="rd-q-label">Comprensió</div>
+      <div class="rd-q-text">${q.q}</div>
+      <textarea class="rd-open-input" id="ls-inp-${i}" placeholder="Escriu la teva resposta en anglès..."></textarea>
+      <button class="rd-show-ans" onclick="showLsAnswer(${i})">Veure resposta model</button>
+      <div class="rd-answer-box" id="ls-ans-${i}"></div>
+    </div>`;
+}
+
+function toggleListening() {
+  if (!window.speechSynthesis) return;
+  if (lsPlaying) {
+    speechSynthesis.cancel();
+    lsPlaying = false;
+    clearInterval(lsTimerInterval);
+    document.getElementById('ls-play-btn').textContent = '▶';
+    return;
+  }
+  const text = listeningScript.join(' ');
+  lsUtt = new SpeechSynthesisUtterance(text);
+  lsUtt.lang = 'en-GB'; lsUtt.rate = lsRate;
+  lsDuration = Math.round(text.split(' ').length / 2.5 / lsRate);
+  lsElapsed = 0;
+  document.getElementById('ls-time').textContent = '0:00';
+  document.getElementById('ls-progress-fill').style.width = '0%';
+  lsUtt.onend = () => {
+    lsPlaying = false;
+    clearInterval(lsTimerInterval);
+    document.getElementById('ls-play-btn').textContent = '▶';
+    document.getElementById('ls-progress-fill').style.width = '100%';
+  };
+  speechSynthesis.speak(lsUtt);
+  lsPlaying = true;
+  document.getElementById('ls-play-btn').textContent = '⏹';
+  lsTimerInterval = setInterval(() => {
+    lsElapsed++;
+    const pct = Math.min(100, Math.round(lsElapsed / lsDuration * 100));
+    const fill = document.getElementById('ls-progress-fill');
+    if (fill) fill.style.width = pct + '%';
+    const m = Math.floor(lsElapsed / 60), s = lsElapsed % 60;
+    const timeEl = document.getElementById('ls-time');
+    if (timeEl) timeEl.textContent = `${m}:${String(s).padStart(2,'0')}`;
+    if (lsElapsed >= lsDuration) clearInterval(lsTimerInterval);
+  }, 1000);
+}
+
+function setLsRate(r, btn) {
+  lsRate = r;
+  document.querySelectorAll('.ls-speed-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (lsPlaying) { speechSynthesis.cancel(); lsPlaying = false; document.getElementById('ls-play-btn').textContent = '▶'; clearInterval(lsTimerInterval); }
+}
+
+function toggleLsTranscript() {
+  lsTranscriptVisible = !lsTranscriptVisible;
+  const tr = document.getElementById('ls-transcript');
+  const btn = document.getElementById('ls-tr-btn');
+  tr.style.display = lsTranscriptVisible ? 'block' : 'none';
+  btn.textContent = lsTranscriptVisible ? '📄 Amaga el transcript' : '📄 Mostra el transcript';
+}
+
+function checkLsTF(i, chosen) {
+  const q = listeningQuestions[i];
+  const box = document.getElementById('ls-q-' + i);
+  const btns = box.querySelectorAll('.rd-tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const correct = chosen === q.answer;
+  btns[chosen ? 0 : 1].classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) btns[chosen ? 1 : 0].classList.add('correct');
+  box.classList.add(correct ? 'correct' : 'wrong');
+  const ans = document.getElementById('ls-ans-' + i);
+  ans.innerHTML = (correct ? '✓ ' : '✗ ') + q.explanation;
+  ans.style.display = 'block';
+}
+
+function showLsAnswer(i) {
+  const ans = document.getElementById('ls-ans-' + i);
+  ans.innerHTML = '📝 Resposta model: ' + listeningQuestions[i].answer;
+  ans.style.display = 'block';
+  if (i === listeningQuestions.length - 1) awardXP(20, 'Listening · Environment', 'env_listening');
+}
+
+/* ─── PROFILE TIPS ─── */
+const profileTips = {
+  vocab: {
+    phono:  { icon:'🎵', text:'Escolta la pronunciació ABANS de mirar l\'escriptura. El so primer, les lletres després.' },
+    memo:   { icon:'🧠', text:'Aprèn 5 paraules a la vegada, no totes. Millor poc i ben après.' },
+    ortho:  { icon:'🔤', text:'Visualitza la paraula sencera com una imatge. No lletra per lletra.' },
+    visual: { icon:'👁️', text:'Cobreix la paraula i intenta recordar-la. Comprova. Repeteix.' },
+    speed:  { icon:'⚡', text:'10 minuts de vocabulari focalitzat val més que 1 hora distreta.' },
+  },
+  grammar: {
+    memo:   { icon:'🧠', text:'Escriu els teus propis exemples amb la nova estructura. T\'ajuda a fixar-la.' },
+    speed:  { icon:'⚡', text:'Llegeix l\'explicació en veu alta. El canal auditiu reforça la comprensió.' },
+    visual: { icon:'👁️', text:'Fes un esquema visual de la regla: una línia, colors, fletxes.' },
+    phono:  { icon:'🎵', text:'Posa la regla en veu alta amb exemples teus. Escolta\'t.' },
+    ortho:  { icon:'🔤', text:'Copia els exemples a mà. L\'escriptura manual fixa millor l\'estructura.' },
+  },
+  reading: {
+    visual: { icon:'👁️', text:'Posa el dit o una regla sota cada línia. Evita que els ulls saltin.' },
+    memo:   { icon:'🧠', text:'Llegeix les preguntes PRIMER. Saps el que busques i la lectura és més eficaç.' },
+    phono:  { icon:'🎵', text:'Activa l\'àudio i llegeix alhora. El canal auditiu ajuda el visual.' },
+    ortho:  { icon:'🔤', text:'Si no entens una paraula, mira el context — les paraules al voltant donen el significat.' },
+    speed:  { icon:'⚡', text:'No cal llegir paraula per paraula. Títol, primer i últim paràgraf primer.' },
+  },
+  listening: {
+    phono:  { icon:'🎵', text:'Si no entens una paraula, centra\'t en el context — les paraules al voltant donen el significat.' },
+    visual: { icon:'👁️', text:'Segueix el transcript mentre escoltes. Ancla el so al text.' },
+    memo:   { icon:'🧠', text:'Para l\'àudio cada 30 segons i resumeix mentalment el que has sentit.' },
+    speed:  { icon:'⚡', text:'Comença a 0.75x. Quan l\'entens bé, puja a 1x. No t\'exigeixis velocitat normal de cop.' },
+    ortho:  { icon:'🔤', text:'El listening és on la dislèxia afecta menys. Aprofita\'l com el teu punt fort.' },
+  },
+  writing: {
+    memo:   { icon:'🧠', text:'Escriu un esquema ABANS: 3 idees, una per paràgraf. No escriguis i pensis alhora.' },
+    ortho:  { icon:'🔤', text:'Si no saps escriure una paraula, usa un sinònim que sí sàpigues. No deixis el buit.' },
+    speed:  { icon:'⚡', text:'Dedica 3 minuts a planificar i 10 a escriure. Planificar estalvia temps.' },
+    visual: { icon:'👁️', text:'Escriu en línies curtes. Paràgrafs visuals, no blocs de text.' },
+    phono:  { icon:'🎵', text:'Llegeix el que has escrit en veu baixa. Les orelles detecten errors que els ulls no veuen.' },
+  },
+};
+
+/* ─── ENVIRONMENT WRITING ─── */
+function renderEnvWriting() {
+  const el = document.getElementById('writing-content');
+  if (!el) return;
+
+  el.innerHTML = `
+  <div style="padding:0 24px 32px;">
+
+    <!-- INTRO -->
+    <div style="background:#f5f8ff;border-radius:14px;padding:16px 18px;margin-bottom:24px;border-left:4px solid var(--primary);">
+      <div style="font-weight:700;font-size:16px;margin-bottom:4px;">📝 Opinion Essay</div>
+      <div style="font-size:14px;color:var(--text-light);line-height:1.6;">
+        <strong>Pregunta:</strong> "Should governments ban single-use plastics?"<br>
+        <span style="color:var(--primary)">~150–200 paraules · PAU format</span>
+      </div>
+    </div>
+
+    <!-- STRUCTURE -->
+    <div class="wr-structure">
+      <div class="wr-section-title">1️⃣ Estructura de la redacció</div>
+      <div class="wr-block" style="--bc:#4A6FA5;">
+        <div class="wr-block-num">1</div>
+        <div class="wr-block-body">
+          <div class="wr-block-name">Introduction</div>
+          <div class="wr-block-desc">Presenta el tema i la teva opinió. Enganxa el lector.</div>
+          <div class="wr-block-hint">💡 Comença amb un fet impactant o una pregunta retòrica</div>
+          <div class="wr-block-words">~30 paraules</div>
+        </div>
+      </div>
+      <div class="wr-block" style="--bc:#4CAF82;">
+        <div class="wr-block-num">2</div>
+        <div class="wr-block-body">
+          <div class="wr-block-name">Arguments FOR</div>
+          <div class="wr-block-desc">2 arguments a favor de la prohibició + exemples concrets.</div>
+          <div class="wr-block-hint">💡 Usa: Firstly… / Moreover…</div>
+          <div class="wr-block-words">~60 paraules</div>
+        </div>
+      </div>
+      <div class="wr-block" style="--bc:#E07B54;">
+        <div class="wr-block-num">3</div>
+        <div class="wr-block-body">
+          <div class="wr-block-name">Arguments AGAINST</div>
+          <div class="wr-block-desc">1 argument en contra + per què el superes.</div>
+          <div class="wr-block-hint">💡 Usa: However… / On the other hand…</div>
+          <div class="wr-block-words">~30 paraules</div>
+        </div>
+      </div>
+      <div class="wr-block" style="--bc:#9B6DC5;">
+        <div class="wr-block-num">4</div>
+        <div class="wr-block-body">
+          <div class="wr-block-name">Conclusion</div>
+          <div class="wr-block-desc">Resumeix la teva postura i acaba amb força.</div>
+          <div class="wr-block-hint">💡 Usa: In conclusion… / To sum up…</div>
+          <div class="wr-block-words">~30 paraules</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTORS -->
+    <div class="wr-connectors">
+      <div class="wr-section-title">2️⃣ Connectors útils <span style="font-weight:400;font-size:12px;color:var(--text-light)">(toca per copiar)</span></div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">La teva opinió</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">In my opinion,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">I strongly believe that</span>
+          <span class="wr-chip" onclick="copyConnector(this)">It seems clear to me that</span>
+        </div>
+      </div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">Afegir idees</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">Firstly,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Furthermore,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">In addition,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Moreover,</span>
+        </div>
+      </div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">Contrastar</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">However,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">On the other hand,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Despite this,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Nevertheless,</span>
+        </div>
+      </div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">Exemples</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">For instance,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">For example,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Such as</span>
+        </div>
+      </div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">Causa i efecte</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">As a result,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Therefore,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">Consequently,</span>
+        </div>
+      </div>
+      <div class="wr-conn-group">
+        <div class="wr-conn-label">Concloure</div>
+        <div class="wr-conn-chips">
+          <span class="wr-chip" onclick="copyConnector(this)">In conclusion,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">To sum up,</span>
+          <span class="wr-chip" onclick="copyConnector(this)">All things considered,</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODEL PARAGRAPH -->
+    <div class="wr-model">
+      <div class="wr-section-title">3️⃣ Paràgraf model</div>
+      <div class="wr-model-box" id="wr-model-box">
+        <button class="wr-read-btn" onclick="speakModel()">🔊 Escolta</button>
+        <p><span class="wr-model-label" style="background:#e8f4fd;color:#1a6b9a;">INTRO</span>Every year, millions of tons of plastic waste end up in our oceans. <strong>In my opinion,</strong> governments should ban single-use plastics immediately.</p>
+        <p><span class="wr-model-label" style="background:#eaf7f0;color:#1a6b3a;">FOR 1</span><strong>Firstly,</strong> plastic pollution is devastating marine ecosystems. Sea turtles and whales die after swallowing plastic bags. <strong>Therefore,</strong> a ban would directly protect wildlife.</p>
+        <p><span class="wr-model-label" style="background:#eaf7f0;color:#1a6b3a;">FOR 2</span><strong>Furthermore,</strong> plastic takes hundreds of years to decompose. <strong>As a result,</strong> even small changes now will have a huge impact on future generations.</p>
+        <p><span class="wr-model-label" style="background:#fdf0eb;color:#8a3a1a;">AGAINST</span><strong>However,</strong> some argue that alternatives are too expensive for poorer communities. <strong>Despite this,</strong> governments could subsidise eco-friendly options.</p>
+        <p><span class="wr-model-label" style="background:#f4eef9;color:#5a2a8a;">CONCL.</span><strong>In conclusion,</strong> the environmental damage caused by plastic is too serious to ignore. We must act now to protect our planet.</p>
+      </div>
+    </div>
+
+    <!-- TEMPLATE -->
+    <div class="wr-template">
+      <div class="wr-section-title">4️⃣ La teva redacció</div>
+      <div class="wr-tmpl-box">
+        <div class="wr-tmpl-row">
+          <label>Introduction — Presenta el tema i la teva opinió</label>
+          <textarea id="wr-intro" placeholder="Every year… / In my opinion, governments should…" oninput="updateWordCount()"></textarea>
+        </div>
+        <div class="wr-tmpl-row">
+          <label>Arguments FOR — Per què s'hauria de prohibir</label>
+          <textarea id="wr-for" placeholder="Firstly,… Furthermore,… As a result,…" oninput="updateWordCount()"></textarea>
+        </div>
+        <div class="wr-tmpl-row">
+          <label>Arguments AGAINST — L'argument contrari (i per què el superes)</label>
+          <textarea id="wr-against" placeholder="However, some people argue that… Despite this,…" oninput="updateWordCount()"></textarea>
+        </div>
+        <div class="wr-tmpl-row">
+          <label>Conclusion — Resum i postura final</label>
+          <textarea id="wr-conclusion" placeholder="In conclusion,… We must…" oninput="updateWordCount()"></textarea>
+        </div>
+        <div class="wr-word-count">Paraules: <span id="wr-wcount">0</span> / 200 <span id="wr-wcount-hint" style="color:var(--env);display:none"> ✓ Bon rang!</span></div>
+        <div class="wr-submit-row">
+          <button class="wr-submit-btn" onclick="checkWriting()">Revisa la meva redacció</button>
+          <button class="wr-clear-btn" onclick="clearWriting()">Neteja</button>
+        </div>
+      </div>
+      <div class="wr-feedback" id="wr-feedback">
+        <div class="wr-feedback-title">✅ Revisió completada</div>
+        <ul id="wr-feedback-list"></ul>
+      </div>
+    </div>
+
+  </div>`;
+}
+
+function copyConnector(el) {
+  navigator.clipboard.writeText(el.textContent).catch(()=>{});
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 1200);
+}
+
+let wrModelUtterance = null;
+function speakModel() {
+  const box = document.getElementById('wr-model-box');
+  if (!box) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const text = "Every year, millions of tons of plastic waste end up in our oceans. In my opinion, governments should ban single-use plastics immediately. Firstly, plastic pollution is devastating marine ecosystems. Sea turtles and whales die after swallowing plastic bags. Therefore, a ban would directly protect wildlife. Furthermore, plastic takes hundreds of years to decompose. As a result, even small changes now will have a huge impact on future generations. However, some argue that alternatives are too expensive for poorer communities. Despite this, governments could subsidise eco-friendly options. In conclusion, the environmental damage caused by plastic is too serious to ignore. We must act now to protect our planet.";
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.82;
+  speechSynthesis.speak(u);
+}
+
+function updateWordCount() {
+  const fields = ['wr-intro','wr-for','wr-against','wr-conclusion'];
+  const all = fields.map(id => (document.getElementById(id)||{}).value||'').join(' ');
+  const count = all.trim() === '' ? 0 : all.trim().split(/\s+/).length;
+  const el = document.getElementById('wr-wcount');
+  const hint = document.getElementById('wr-wcount-hint');
+  if (el) el.textContent = count;
+  if (hint) hint.style.display = (count >= 140 && count <= 220) ? 'inline' : 'none';
+}
+
+function clearWriting() {
+  ['wr-intro','wr-for','wr-against','wr-conclusion'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  updateWordCount();
+  const fb = document.getElementById('wr-feedback');
+  if (fb) fb.classList.remove('show');
+}
+
+function checkWriting() {
+  const intro    = (document.getElementById('wr-intro')    ||{}).value||'';
+  const forPara  = (document.getElementById('wr-for')      ||{}).value||'';
+  const against  = (document.getElementById('wr-against')  ||{}).value||'';
+  const concl    = (document.getElementById('wr-conclusion')||{}).value||'';
+  const all      = [intro, forPara, against, concl].join(' ');
+  const wordCount= all.trim() === '' ? 0 : all.trim().split(/\s+/).length;
+
+  const tips = [];
+
+  if (wordCount < 100) {
+    tips.push('📏 La teva redacció té menys de 100 paraules. Intenta arribar a 150–200 paraules.');
+  } else if (wordCount >= 140 && wordCount <= 220) {
+    tips.push('📏 Excel·lent! Tens ' + wordCount + ' paraules — ben dins del rang PAU (150–200).');
+  } else if (wordCount > 220) {
+    tips.push('📏 Tens ' + wordCount + ' paraules. Intenta reduir una mica — 150–200 és ideal.');
+  }
+
+  const opinionWords = ['in my opinion','i believe','i think','it seems'];
+  const addWords     = ['firstly','furthermore','in addition','moreover','secondly'];
+  const contrastWords= ['however','on the other hand','despite','nevertheless','although'];
+  const concludeWords= ['in conclusion','to sum up','all things considered','overall'];
+
+  const textLower = all.toLowerCase();
+  if (!opinionWords.some(w => textLower.includes(w)))
+    tips.push('💬 Afegeix una expressió d\'opinió a la introducció: "In my opinion," o "I strongly believe that".');
+  if (!addWords.some(w => textLower.includes(w)))
+    tips.push('➕ Falta un connector per afegir idees: "Firstly," / "Furthermore," / "Moreover,".');
+  if (!contrastWords.some(w => textLower.includes(w)))
+    tips.push('↔️ Falta un connector de contrast: "However," / "On the other hand,".');
+  if (!concludeWords.some(w => textLower.includes(w)))
+    tips.push('🏁 Falta un connector de conclusió: "In conclusion," / "To sum up,".');
+
+  if (intro.trim().length < 10)   tips.push('⚠️ La introducció sembla molt curta o buida.');
+  if (forPara.trim().length < 10) tips.push('⚠️ L\'apartat "Arguments FOR" sembla molt curt o buit.');
+  if (concl.trim().length < 10)   tips.push('⚠️ La conclusió sembla molt curta o buida.');
+
+  if (tips.length === 0) tips.push('🎉 Tot sembla bé! Revisa els connectors i que cada paràgraf tingui una idea clara.');
+
+  const list = document.getElementById('wr-feedback-list');
+  if (list) list.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+  const fb = document.getElementById('wr-feedback');
+  if (fb) { fb.classList.add('show'); fb.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+  awardXP(25, 'Writing · Environment', 'env_writing');
+}
+
+/* ══════════════════════════════════════════════════
+   GAMIFICATION SYSTEM
+══════════════════════════════════════════════════ */
+
+function getXP()         { try { return parseInt(localStorage.getItem('xp_total')||'0'); } catch(e){ return 0; } }
+function saveXP(v)       { try { localStorage.setItem('xp_total', v); } catch(e){} }
+function getStreak()     { try { return JSON.parse(localStorage.getItem('gm_streak')||'{"current":0,"best":0,"last":""}'); } catch(e){ return {current:0,best:0,last:''}; } }
+function saveStreak(s)   { try { localStorage.setItem('gm_streak', JSON.stringify(s)); } catch(e){} }
+function getCompleted()  { try { return JSON.parse(localStorage.getItem('gm_done')||'{}'); } catch(e){ return {}; } }
+function saveCompleted(d){ try { localStorage.setItem('gm_done', JSON.stringify(d)); } catch(e){} }
+function getAchievements(){ try { return JSON.parse(localStorage.getItem('gm_ach')||'[]'); } catch(e){ return []; } }
+function saveAchievements(a){ try { localStorage.setItem('gm_ach', JSON.stringify(a)); } catch(e){} }
+function getXPLog()        { try { return JSON.parse(localStorage.getItem('gm_log')||'[]'); } catch(e){ return []; } }
+function saveXPLog(l)      { try { localStorage.setItem('gm_log', JSON.stringify(l.slice(-30))); } catch(e){} }
+function getVocabScores()  { try { return JSON.parse(localStorage.getItem('gm_vocab_scores')||'[]'); } catch(e){ return []; } }
+function saveVocabScores(a){ try { localStorage.setItem('gm_vocab_scores', JSON.stringify(a.slice(-10))); } catch(e){} }
+function getMastered()     { try { return JSON.parse(localStorage.getItem('gm_mastered')||'[]'); } catch(e){ return []; } }
+function saveMastered(a)   { try { localStorage.setItem('gm_mastered', JSON.stringify(a)); } catch(e){} }
+
+function todayStr() { return new Date().toISOString().slice(0,10); }
+
+const XP_LEVELS = [0,50,120,220,360,540,760,1030,1350,1730,2200];
+function getLevel(xp) {
+  for (let i = XP_LEVELS.length-1; i >= 0; i--) if (xp >= XP_LEVELS[i]) return i+1;
+  return 1;
+}
+function xpToNextLevel(xp) {
+  const lv = getLevel(xp);
+  if (lv >= XP_LEVELS.length) return { next: xp, pct: 100 };
+  const start = XP_LEVELS[lv-1], end = XP_LEVELS[lv];
+  return { next: end, pct: Math.round((xp - start) / (end - start) * 100) };
+}
+
+const ACHIEVEMENTS = [
+  { id:'first_vocab',   icon:'🌱', name:'Primera paraula',      desc:'Completa el teu primer test de vocabulari' },
+  { id:'first_grammar', icon:'🔧', name:'Gramàtica débutant',   desc:'Completa tots els exercicis de gramàtica' },
+  { id:'first_reading', icon:'📖', name:'Primera lectura',       desc:'Respon les preguntes de lectura' },
+  { id:'first_listen',  icon:'🎧', name:'Primera escolta',       desc:'Respon les preguntes del listening' },
+  { id:'first_writing', icon:'✏️', name:'Primera redacció',      desc:'Revisa la teva primera redacció' },
+  { id:'env_complete',  icon:'🌍', name:'Medi Ambient dominat',  desc:'Completa les 5 habilitats del tema Environment' },
+  { id:'streak_3',      icon:'🔥', name:'3 dies seguits',        desc:'Practica 3 dies consecutius' },
+  { id:'streak_7',      icon:'🔥🔥', name:'Una setmana!',        desc:'Practica 7 dies consecutius' },
+  { id:'xp_100',        icon:'⭐', name:'100 XP',                desc:'Acumula 100 punts d\'experiència' },
+  { id:'xp_500',        icon:'🌟', name:'500 XP',                desc:'Acumula 500 punts d\'experiència' },
+];
+
+let xpToastTimer = null;
+function awardXP(amount, label, activityId) {
+  if (activityId) {
+    const done = getCompleted();
+    if (done[activityId]) return;
+    done[activityId] = true;
+    saveCompleted(done);
+  }
+
+  const newXP = getXP() + amount;
+  saveXP(newXP);
+
+  const log = getXPLog();
+  log.push({ date: todayStr(), xp: amount, label });
+  saveXPLog(log);
+
+  updateStreak();
+  checkAchievements(activityId);
+  showXPToast(amount, label);
+  updateHomeHero();
+  updateTopicDots();
+}
+
+function showXPToast(amount, label) {
+  const t = document.getElementById('xp-toast');
+  const a = document.getElementById('xp-toast-amt');
+  const l = document.getElementById('xp-toast-label');
+  if (!t) return;
+  if (xpToastTimer) clearTimeout(xpToastTimer);
+  a.textContent = '+' + amount + ' XP';
+  l.textContent = label;
+  t.classList.add('show');
+  xpToastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+function updateStreak() {
+  const s = getStreak();
+  const today = todayStr();
+  if (s.last === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+  if (s.last === yesterday) {
+    s.current++;
+  } else {
+    s.current = 1;
+  }
+  s.last = today;
+  if (s.current > (s.best||0)) s.best = s.current;
+  saveStreak(s);
+}
+
+function checkAchievements(lastActivity) {
+  const unlocked = getAchievements();
+  const done = getCompleted();
+  const xp = getXP();
+  const streak = getStreak();
+  const newOnes = [];
+
+  const check = (id, cond) => {
+    if (!unlocked.includes(id) && cond) { unlocked.push(id); newOnes.push(id); }
+  };
+
+  check('first_vocab',   done['env_vocab']);
+  check('first_grammar', done['env_grammar']);
+  check('first_reading', done['env_reading']);
+  check('first_listen',  done['env_listening']);
+  check('first_writing', done['env_writing']);
+  check('env_complete',  ['env_vocab','env_grammar','env_reading','env_listening','env_writing'].every(k => done[k]));
+  check('streak_3',      streak.current >= 3);
+  check('streak_7',      streak.current >= 7);
+  check('xp_100',        xp >= 100);
+  check('xp_500',        xp >= 500);
+
+  if (newOnes.length) {
+    saveAchievements(unlocked);
+    setTimeout(() => {
+      const ach = ACHIEVEMENTS.find(a => a.id === newOnes[0]);
+      if (ach) showXPToast('🏆', ach.name + ' desbloquejat!');
+    }, 3200);
+  }
+}
+
+function updateHomeHero() {
+  const xp = getXP();
+  const streak = getStreak();
+  const streakEl = document.getElementById('hero-streak');
+  const xpEl = document.getElementById('hero-xp');
+  const streakNum = document.getElementById('hero-streak-num');
+  const xpNum = document.getElementById('hero-xp-num');
+  if (xp > 0 && xpEl) { xpEl.style.display=''; xpNum.textContent = xp; }
+  if (streak.current > 0 && streakEl) { streakEl.style.display=''; streakNum.textContent = streak.current; }
+}
+
+function updateTopicDots() {
+  const done = getCompleted();
+  const skills = ['vocab','grammar','reading','listening','writing'];
+  const dots = document.querySelectorAll('.topic-card.topic-env .dot');
+  skills.forEach((sk, i) => {
+    if (dots[i]) dots[i].classList.toggle('done', !!done['env_' + sk]);
+  });
+}
+
+function openProgress() {
+  document.getElementById('backBtn').style.display = 'flex';
+  renderProgressScreen();
+  showScreen('progress');
+}
+
+function renderProgressScreen() {
+  const el = document.getElementById('progress-content');
+  if (!el) return;
+  const xp = getXP();
+  const streak = getStreak();
+  const done = getCompleted();
+  const achievements = getAchievements();
+  const lv = getLevel(xp);
+  const { next, pct } = xpToNextLevel(xp);
+  const log = getXPLog().reverse().slice(0,8);
+  const vocabScores = getVocabScores();
+  const mastered = getMastered();
+  const skills = ['vocab','grammar','reading','listening','writing'];
+  const topicDefs = [
+    { id:'env',    emoji:'🌍', name:'Environment' },
+    { id:'tech',   emoji:'📱', name:'Technology' },
+    { id:'health', emoji:'🏥', name:'Health' },
+    { id:'edu',    emoji:'🎓', name:'Education' },
+    { id:'travel', emoji:'✈️', name:'Travel' },
+    { id:'equal',  emoji:'🤝', name:'Equality' },
+  ];
+
+  const topicRows = topicDefs.map(t => {
+    const doneCount = skills.filter(sk => done[t.id + '_' + sk]).length;
+    return `
+      <div class="pg-topic-row">
+        <div class="pg-topic-top">
+          <span class="pg-topic-emoji">${t.emoji}</span>
+          <span class="pg-topic-name">${t.name}</span>
+          <span class="pg-topic-pct">${doneCount}/5</span>
+        </div>
+        <div class="pg-skills">
+          ${skills.map(sk => `<div class="pg-skill-dot ${done[t.id+'_'+sk]?'done':''}"></div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  const badgeGrid = ACHIEVEMENTS.map(a => {
+    const isUnlocked = achievements.includes(a.id);
+    return `
+      <div class="pg-badge ${isUnlocked?'unlocked':'locked'}">
+        <span class="pg-badge-icon">${a.icon}</span>
+        <div class="pg-badge-body">
+          <div class="pg-badge-name">${a.name}</div>
+          <div class="pg-badge-desc">${isUnlocked ? '✓ ' : ''}${a.desc}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const histRows = log.length ? log.map(h => `
+    <div class="pg-hist-row">
+      <span class="pg-hist-date">${h.date.slice(5)}</span>
+      <span class="pg-hist-label">${h.label}</span>
+      <span class="pg-hist-xp">+${h.xp} XP</span>
+    </div>`).join('') : '<p style="color:var(--text-light);font-size:14px;padding:12px 0;">Cap activitat registrada encara.</p>';
+
+  el.innerHTML = `
+    <div style="padding-top:20px;">
+      <div class="pg-hero">
+        <div class="pg-stat">
+          <div class="pg-stat-num">🔥 ${streak.current}</div>
+          <div class="pg-stat-label">dies seguits</div>
+        </div>
+        <div class="pg-stat-divider"></div>
+        <div class="pg-stat" style="flex:2;">
+          <div style="font-size:13px;opacity:.8;margin-bottom:4px;">Nivell ${lv} · ${xp} XP</div>
+          <div class="pg-xp-bar-wrap"><div class="pg-xp-bar-fill" style="width:${pct}%"></div></div>
+          <div class="pg-xp-next">${next - xp} XP per al nivell ${lv+1}</div>
+        </div>
+        <div class="pg-stat-divider"></div>
+        <div class="pg-stat">
+          <div class="pg-stat-num">🏆 ${achievements.length}</div>
+          <div class="pg-stat-label">assoliments</div>
+        </div>
+      </div>
+
+      <div class="pg-section-title">Progrés per tema</div>
+      ${topicRows}
+
+      <div style="margin-bottom:20px;">
+        <div class="pg-section-title">Anàlisi de rendiment</div>
+
+        <div style="background:var(--surface);border-radius:14px;padding:16px;margin-bottom:12px;border:1.5px solid var(--border);display:flex;align-items:center;gap:14px;">
+          <div style="font-size:36px;font-weight:700;color:var(--env);min-width:48px;text-align:center;">${mastered.length}</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;">Paraules dominades</div>
+            <div style="font-size:13px;color:var(--text-light);">de ${15} paraules · Medi Ambient</div>
+            <div style="margin-top:8px;background:var(--border);border-radius:6px;height:7px;overflow:hidden;">
+              <div style="height:100%;width:${Math.round(mastered.length/15*100)}%;background:var(--env);border-radius:6px;transition:width .5s;"></div>
+            </div>
+          </div>
+        </div>
+
+        ${vocabScores.length === 0 ? `
+          <div style="background:var(--surface);border-radius:14px;padding:16px;border:1.5px solid var(--border);text-align:center;color:var(--text-light);font-size:14px;">
+            Fes el test de vocabulari per veure la teva evolució 📈
+          </div>` : `
+          <div style="background:var(--surface);border-radius:14px;padding:16px;border:1.5px solid var(--border);">
+            <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-light);">Test de vocabulari — últims intents</div>
+            <div style="display:flex;align-items:flex-end;gap:8px;height:80px;">
+              ${vocabScores.slice(-7).map((v,i,arr) => {
+                const pct = Math.round(v.score / v.total * 100);
+                const h = Math.max(12, Math.round(pct * 0.72));
+                const col = pct >= 80 ? 'var(--env)' : pct >= 60 ? 'var(--travel)' : 'var(--health)';
+                return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="font-size:11px;font-weight:700;color:${col};">${pct}%</div>
+                  <div style="width:100%;height:${h}px;background:${col};border-radius:4px 4px 0 0;transition:height .5s;"></div>
+                  <div style="font-size:10px;color:var(--text-light);">${v.date.slice(5)}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div style="font-size:12px;color:var(--text-light);margin-top:10px;text-align:center;">
+              Millor: <strong>${Math.max(...vocabScores.map(v=>Math.round(v.score/v.total*100)))}%</strong> ·
+              Últim: <strong>${Math.round(vocabScores[vocabScores.length-1].score/vocabScores[vocabScores.length-1].total*100)}%</strong>
+            </div>
+          </div>`}
+      </div>
+
+      <div class="pg-achievements">
+        <div class="pg-section-title">Assoliments</div>
+        <div class="pg-badge-grid">${badgeGrid}</div>
+      </div>
+
+      <div class="pg-history">
+        <div class="pg-section-title" style="margin-top:20px;">Últimes activitats</div>
+        ${histRows}
+      </div>
+    </div>`;
+}
+
+/* ─── SOUNDS SCREEN ─── */
+function openSounds() {
+  document.getElementById('backBtn').style.display = 'flex';
+  renderSounds();
+  showScreen('sounds');
+}
+
+function speakSound(word) {
+  if (speechSynthesis.speaking) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-GB'; u.rate = 0.78;
+  speechSynthesis.speak(u);
+}
+
+function renderSounds() {
+  const el = document.getElementById('sounds-content');
+  if (!el) return;
+
+  const c = {
+    blue:   { rc:'#2563a8', rcbg:'#dbeafe' },
+    green:  { rc:'#1a7a4a', rcbg:'#d1fae5' },
+    orange: { rc:'#c05a1a', rcbg:'#fee2cc' },
+    purple: { rc:'#6d28d9', rcbg:'#ede9fe' },
+    pink:   { rc:'#be185d', rcbg:'#fce7f3' },
+    teal:   { rc:'#0e7490', rcbg:'#cffafe' },
+    red:    { rc:'#b91c1c', rcbg:'#fee2e2' },
+  };
+
+  const groups = [
+    {
+      icon:'✨', title:'La regla de la E muda (Magic E)',
+      col: c.blue,
+      rule:'Vocal + consonant + <strong>e</strong> final → la vocal del mig es pronuncia <em>llarga</em> (diu el seu nom)',
+      pill:'consonant + vocal + consonant + E = vocal llarga',
+      cards: [
+        { pat:'a…e', examples:[['h<b>a</b>t → h<b>a</b>te','hate'],['m<b>a</b>n → m<b>a</b>ne','mane'],['c<b>a</b>ke','cake']], tip:'/æ/ → /eɪ/' },
+        { pat:'i…e', examples:[['b<b>i</b>t → b<b>i</b>te','bite'],['k<b>i</b>te','kite'],['t<b>i</b>me','time']], tip:'/ɪ/ → /aɪ/' },
+        { pat:'o…e', examples:[['h<b>o</b>p → h<b>o</b>pe','hope'],['sm<b>o</b>ke','smoke'],['st<b>o</b>ne','stone']], tip:'/ɒ/ → /oʊ/' },
+        { pat:'u…e', examples:[['c<b>u</b>t → c<b>u</b>te','cute'],['t<b>u</b>ne','tune'],['fl<b>u</b>te','flute']], tip:'/ʌ/ → /juː/' },
+      ]
+    },
+    {
+      icon:'👥', title:'Diftongs vocàlics (Vowel Teams)',
+      col: c.green,
+      rule:'Dues vocals juntes → un sol so. Regla memòria: <em>"when two vowels go walking, the first one does the talking"</em>',
+      pill:'2 vocals = 1 so llarg',
+      cards: [
+        { pat:'ee / ea', examples:[['s<b>ee</b>','see'],['tr<b>ee</b>','tree'],['s<b>ea</b>','sea'],['t<b>ea</b>','tea']], tip:'/iː/ — com la "i" catalana molt llarga' },
+        { pat:'ai / ay', examples:[['r<b>ai</b>n','rain'],['tr<b>ai</b>n','train'],['d<b>ay</b>','day'],['pl<b>ay</b>','play']], tip:'/eɪ/ — com "ei" en català' },
+        { pat:'oa',      examples:[['b<b>oa</b>t','boat'],['r<b>oa</b>d','road'],['c<b>oa</b>t','coat']], tip:'/oʊ/ — com "ou" en català' },
+        { pat:'oo',      examples:[['m<b>oo</b>n','moon'],['f<b>oo</b>d','food'],['b<b>oo</b>k','book'],['f<b>oo</b>t','foot']], tip:'/uː/ (moon) · /ʊ/ (book) — atenció!' },
+        { pat:'oi / oy', examples:[['o<b>il</b>','oil'],['c<b>oi</b>n','coin'],['b<b>oy</b>','boy'],['t<b>oy</b>','toy']], tip:'/ɔɪ/ — com "oi" en català' },
+        { pat:'ou / ow', examples:[['cl<b>ou</b>d','cloud'],['h<b>ou</b>se','house'],['c<b>ow</b>','cow'],['t<b>ow</b>n','town']], tip:'/aʊ/ — com "au" en català' },
+      ]
+    },
+    {
+      icon:'🤫', title:'Lletres mudes (Silent Letters)',
+      col: c.orange,
+      rule:'Algunes lletres s\'escriuen però <strong>no es pronuncien</strong>. Es poden aprendre per grups.',
+      pill:'S\'escriu però no sona',
+      cards: [
+        { pat:'k mut', examples:[['<b>k</b>now','know'],['<b>k</b>nife','knife'],['<b>k</b>nee','knee'],['<b>k</b>nock','knock']], tip:'K és sempre mut davant de N' },
+        { pat:'w mut', examples:[['<b>w</b>rite','write'],['<b>w</b>rong','wrong'],['<b>w</b>rap','wrap'],['<b>w</b>rist','wrist']], tip:'W és sempre mut davant de R' },
+        { pat:'b mut', examples:[['lam<b>b</b>','lamb'],['thum<b>b</b>','thumb'],['clim<b>b</b>','climb'],['com<b>b</b>','comb']], tip:'B és mut al final darrere de M' },
+        { pat:'gh mut', examples:[['ni<b>gh</b>t','night'],['ri<b>gh</b>t','right'],['li<b>gh</b>t','light'],['thou<b>gh</b>t','thought']], tip:'GH és mut en la combinació -ight, -ough' },
+        { pat:'gh = /f/', examples:[['lau<b>gh</b>','laugh'],['cou<b>gh</b>','cough'],['roug<b>h</b>','rough'],['enou<b>gh</b>','enough']], tip:'GH sona /f/ al final de paraula (casos concrets)' },
+      ]
+    },
+    {
+      icon:'👅', title:'TH: dos sons molt diferents',
+      col: c.purple,
+      rule:'Les lletres <strong>TH</strong> tenen <strong>dos sons</strong>: un suau (com la "d" molt suau) i un fort (com la "z" anglesa). La diferència: si vibrens les cordes vocals o no.',
+      pill:'TH = 2 sons',
+      cards: [
+        { pat:'TH suau', examples:[['<b>th</b>is','this'],['<b>th</b>at','that'],['<b>th</b>e','the'],['<b>th</b>ey','they'],['wi<b>th</b>','with']], tip:'/ð/ — vibra la gola. Paraules molt freqüents: the, this, that, they, them, those, there' },
+        { pat:'TH fort', examples:[['<b>th</b>ink','think'],['<b>th</b>ree','three'],['<b>th</b>anks','thanks'],['<b>th</b>in','thin'],['tee<b>th</b>','teeth']], tip:'/θ/ — no vibra la gola. Truca la llengua entre les dents.' },
+      ]
+    },
+    {
+      icon:'📞', title:'PH = /f/',
+      col: c.teal,
+      rule:'La combinació <strong>PH</strong> sempre sona com una <strong>F</strong>. Ve del grec.',
+      pill:'PH → sona F',
+      cards: [
+        { pat:'ph', examples:[['<b>ph</b>one','phone'],['<b>ph</b>oto','photo'],['ele<b>ph</b>ant','elephant'],['al<b>ph</b>abet','alphabet'],['<b>ph</b>ysics','physics']], tip:'Fàcil: escriu PH, pensa F' },
+      ]
+    },
+    {
+      icon:'🌀', title:'El so schwa /ə/ — el rei ocult',
+      col: c.pink,
+      rule:'El <strong>schwa</strong> és el so més freqüent de l\'anglès. Les síl·labes àtones (sense accent) gairebé sempre es pronuncien /ə/ — com una "a" molt curta i neutra, sense esforç.',
+      pill:'Síl·laba feble → /ə/',
+      cards: [
+        { pat:'/ə/', examples:[['a<b>b</b>out','about'],['syst<b>e</b>m','system'],['pris<b>o</b>n','prison'],['teach<b>er</b>','teacher'],['comm<b>a</b>','comma']], tip:'No s\'escriu igual però sempre sona igual. És el so que fas quan dius "uh".' },
+        { pat:'the + vocal', examples:[['the <b>apple</b>','the apple'],['the <b>end</b>','the end'],['the <b>only</b>','the only']], tip:'"The" davant vocal sona /ði/ (llarg). Davant consonant: /ðə/ (curt)' },
+      ]
+    },
+    {
+      icon:'🔤', title:'CH: tres sons possibles',
+      col: c.red,
+      rule:'Les lletres <strong>CH</strong> es pronuncien diferent segons l\'origen de la paraula.',
+      pill:'CH = 3 sons',
+      cards: [
+        { pat:'ch = /tʃ/', examples:[['<b>ch</b>air','chair'],['<b>ch</b>eese','cheese'],['<b>ch</b>ild','child'],['<b>ch</b>ocolate','chocolate']], tip:'El més comú. Com la "tx" catalana (cotxe).' },
+        { pat:'ch = /k/',  examples:[['s<b>ch</b>ool','school'],['<b>ch</b>emist','chemist'],['sto<b>m</b>a<b>ch</b>','stomach'],['<b>ch</b>orus','chorus']], tip:'Paraules d\'origen grec. CH sona K.' },
+        { pat:'ch = /ʃ/',  examples:[['ma<b>ch</b>ine','machine'],['<b>ch</b>ef','chef'],['bro<b>ch</b>ure','brochure']], tip:'Paraules d\'origen francès. CH sona "tx" suau (com "sh").' },
+      ]
+    },
+  ];
+
+  const makeChips = (examples) => examples.map(([html, word]) =>
+    `<span class="snd-ex-chip" onclick="speakSound('${word.replace(/'/g,"\\'")}')">🔊 <span>${html}</span></span>`
+  ).join('');
+
+  const makeCards = (cards, col) => cards.map(card => `
+    <div class="snd-card" style="--rc:${col.rc};--rcbg:${col.rcbg};">
+      <div class="snd-pattern">${card.pat}</div>
+      <div class="snd-body">
+        <div class="snd-examples">${makeChips(card.examples)}</div>
+        <div class="snd-tip">${card.tip}</div>
+      </div>
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <div style="padding-top:20px;">
+      <div class="snd-intro">
+        <h2>🔊 Sons de l'anglès</h2>
+        <p>L'anglès té ~44 sons però <strong>el 85% de les paraules segueixen patrons</strong>. Aquí tens els més importants — aprèn-los per grups i cada cop te'n recordaràs de més. Toca qualsevol paraula per escoltar-la.</p>
+      </div>
+
+      ${groups.map(g => `
+        <div class="snd-group">
+          <div class="snd-group-title" style="color:${g.col.rc};">${g.icon} ${g.title}</div>
+          <div class="snd-group-rule">${g.rule}</div>
+          <div style="padding-left:30px;margin-bottom:10px;">
+            <span class="snd-rule-pill" style="--rc:${g.col.rc};--rct:${g.col.rc};background:${g.col.rcbg};color:${g.col.rc};">${g.pill}</span>
+          </div>
+          <div class="snd-cards" style="padding-left:0;">${makeCards(g.cards, g.col)}</div>
+        </div>
+        <hr class="snd-divider">
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderProfileTips() {
+  const saved = getSavedScores();
+  if (!saved) return;
+  const topChallenge = Object.entries(saved).sort((a,b) => b[1]-a[1])[0];
+  if (!topChallenge || topChallenge[1] === 0) return;
+  const key = topChallenge[0];
+  const skills = ['vocab','grammar','reading','listening','writing'];
+  skills.forEach(skill => {
+    const tip = profileTips[skill][key];
+    if (!tip) return;
+    const el = document.getElementById('tip-' + skill);
+    if (!el) return;
+    el.innerHTML = `
+      <div class="profile-tip">
+        <span class="profile-tip-icon">${tip.icon}</span>
+        <div class="profile-tip-body">
+          <div class="profile-tip-label">El teu consell personalitzat</div>
+          ${tip.text}
+        </div>
+      </div>`;
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateStreak();
+  updateHomeHero();
+  updateTopicDots();
+});
+</script>
+</body>
+</html>
