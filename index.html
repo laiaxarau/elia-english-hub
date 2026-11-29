@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Èlia English Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FFF9F3;
@@ -24,12 +24,13 @@
       --equal:   #E05C8A; --equal-bg:  #FCEEF4;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    button, input, textarea, select { font-family: 'Atkinson Hyperlegible', sans-serif; }
     body {
-      font-family: 'Lexend', sans-serif;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 17px;
-      line-height: 1.7;
+      font-size: 18px;
+      line-height: 1.8;
       min-height: 100vh;
     }
 
@@ -288,11 +289,8 @@
     .fc-wrap { padding: 0 24px 32px; }
     .fc-topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
     .fc-counter { font-size:13px; color:var(--text-light); font-weight:500; }
-    .fc-dots { display:flex; gap:5px; flex-wrap:wrap; }
-    .fc-dot { width:9px; height:9px; border-radius:50%; background:var(--border); transition:background .2s; }
-    .fc-dot.known { background:#4CAF82; }
-    .fc-dot.practice { background:#E6A817; }
-    .fc-dot.current { background:var(--primary); transform:scale(1.2); }
+    .fc-progress { height:6px; background:var(--border); border-radius:4px; margin-bottom:14px; overflow:hidden; }
+    .fc-progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),#9B6DC5); border-radius:4px; transition:width .4s ease; }
 
     .fc-scene { perspective:1000px; margin-bottom:16px; cursor:pointer; }
     .fc-card {
@@ -308,8 +306,8 @@
       display:flex; flex-direction:column; align-items:center; justify-content:center;
       text-align:center;
     }
-    .fc-front { background:var(--surface); }
-    .fc-back  { background:#f5f8ff; transform:rotateY(180deg); }
+    .fc-front { background:linear-gradient(160deg,#f5f0ff 0%,var(--surface) 55%); }
+    .fc-back  { background:linear-gradient(160deg,#eef4ff 0%,#f5f8ff 55%); transform:rotateY(180deg); }
     .fc-emoji { font-size:48px; margin-bottom:10px; }
     .fc-word  { font-size:26px; font-weight:700; color:var(--primary); margin-bottom:6px; }
     .fc-phonetic { font-size:14px; color:#9B6DC5; margin-bottom:14px; letter-spacing:.03em; }
@@ -377,7 +375,7 @@
     /* ─── GRAMMAR ─── */
     .gr-wrap { padding: 0 24px 32px; }
     .gr-title { font-size:20px; font-weight:700; color:var(--primary); margin-bottom:6px; }
-    .gr-subtitle { font-size:14px; color:var(--text-light); margin-bottom:20px; }
+    .gr-subtitle { font-size:16px; color:var(--text-light); margin-bottom:20px; line-height:1.7; }
     .gr-box { background:var(--surface); border-radius:var(--radius); border:1.5px solid var(--border); padding:20px; margin-bottom:16px; }
     .gr-box h4 { font-size:15px; font-weight:700; margin-bottom:12px; }
     .gr-formula {
@@ -388,7 +386,7 @@
     .gr-s { color:#3a7bd5; } /* subject */
     .gr-b { color:#e07b00; } /* to be */
     .gr-p { color:#2a9a5a; } /* past participle */
-    .gr-ex { font-size:14px; line-height:1.7; }
+    .gr-ex { font-size:15px; line-height:1.8; }
     .gr-ex-row { display:flex; gap:8px; margin-bottom:8px; }
     .gr-label { font-size:11px; font-weight:700; color:var(--text-light); text-transform:uppercase; min-width:48px; padding-top:2px; }
     .gr-sent { font-size:14px; }
@@ -427,6 +425,44 @@
     .gr-feedback.err { color:#a01a1a; }
     .gr-score-bar { background:var(--border); border-radius:4px; height:6px; margin-top:16px; overflow:hidden; }
     .gr-score-fill { height:100%; background:#4CAF82; border-radius:4px; transition:width .4s; }
+    .gr-mc-opts { display:flex; flex-direction:column; gap:9px; margin-top:12px; }
+    .gr-mc-btn { background:var(--bg); border:1.5px solid var(--border); border-radius:10px; padding:13px 16px; font-size:15px; cursor:pointer; text-align:left; transition:all .15s; color:var(--text); line-height:1.5; }
+    .gr-mc-btn:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-light); color:var(--primary); }
+    .gr-mc-btn.mc-correct { background:#d1f4e4; border-color:#4CAF82; color:#1a7a4a; font-weight:700; }
+    .gr-mc-btn.mc-wrong   { background:#fde8e8; border-color:#E05C5C; color:#a01a1a; }
+    .gr-mode-toggle-btn { padding:8px 16px; border-radius:20px; border:1.5px solid; font-size:14px; font-weight:600; cursor:pointer; transition:all .15s; }
+    .vc-filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+    .vc-filter-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;background:none;color:var(--text-light);transition:all .15s;}
+    .vc-filter-btn.active{background:var(--primary);color:white;border-color:var(--primary);}
+    .vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+    .vc-grid-card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 10px;cursor:pointer;transition:all .15s;text-align:center;}
+    .vc-grid-card.vc-known{border-color:#4CAF82;background:#f0fbf4;}
+    .vc-grid-card.vc-practice{border-color:#E0A050;background:#fdf5ec;}
+    .vc-grid-card:hover{border-color:var(--primary);}
+    .vc-grid-emoji{font-size:20px;margin-bottom:3px;}
+    .vc-grid-word{font-size:12px;font-weight:700;line-height:1.3;}
+    .vc-grid-tr{font-size:11px;color:var(--text-light);margin-top:2px;}
+    .vc-grid-badge{font-size:10px;margin-top:5px;padding:2px 7px;border-radius:10px;display:inline-block;}
+    .vc-grid-badge.vc-known{background:#d1f4e4;color:#1a7a4a;}
+    .vc-grid-badge.vc-practice{background:#fde8c8;color:#8a4a10;}
+    .snd-quiz{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+    .snd-quiz-label{font-size:13px;font-weight:700;color:var(--text-light);margin-bottom:8px;}
+    .snd-quiz-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+    .snd-quiz-word-btn{padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--text);}
+    .snd-quiz-opt{padding:5px 10px;border-radius:8px;border:1.5px solid var(--border);font-size:12px;cursor:pointer;background:none;color:var(--text);transition:all .15s;}
+    .snd-quiz-opt:hover:not(:disabled){border-color:var(--primary);}
+    .snd-quiz-opt.snd-ok{background:#d1f4e4;border-color:#4CAF82;color:#1a7a4a;font-weight:700;}
+    .snd-quiz-opt.snd-err{background:#fde8e8;border-color:#E05C5C;color:#a01a1a;}
+    .wr-fb-legend{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+    .wr-fb-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:12px;font-size:12px;font-weight:700;}
+    .wr-fb-badge.err{background:#fde8e8;color:#a01a1a;}
+    .wr-fb-badge.sug{background:#fff4e0;color:#8a4a10;}
+    .wr-fb-section{margin-bottom:14px;}
+    .wr-fb-section-title{font-size:13px;font-weight:700;margin-bottom:8px;}
+    .wr-fb-item{font-size:14px;line-height:1.7;padding:9px 13px;margin-bottom:6px;border-radius:9px;}
+    .wr-fb-item.err{background:#fff5f5;border-left:3px solid #E05C5C;color:var(--text);}
+    .wr-fb-item.sug{background:#fffbf0;border-left:3px solid #E0A050;color:var(--text);}
+    .wr-fb-item.ok{background:#f0fbf4;border-left:3px solid #4CAF82;color:var(--text);}
 
     /* ─── READING ─── */
     .rd-wrap { padding: 0 24px 32px; }
@@ -443,9 +479,9 @@
     .rd-text-box {
       background:var(--surface); border-radius:var(--radius);
       border:1.5px solid var(--border); padding:20px;
-      font-size:16px; line-height:2; margin-bottom:20px;
+      font-size:18px; line-height:2.2; margin-bottom:28px;
     }
-    .rd-text-box p { margin-bottom:14px; }
+    .rd-text-box p { margin-bottom:22px; }
     .rd-text-box p:last-child { margin-bottom:0; }
     .rd-highlight { background:#fff3b0; border-radius:3px; padding:1px 3px; cursor:help; }
     .rd-p-num { font-size:11px; font-weight:700; color:var(--text-light); margin-right:6px; }
@@ -455,7 +491,7 @@
     .rd-question.correct { border-color:#4CAF82; background:#f0faf4; }
     .rd-question.wrong   { border-color:#E05C5C; background:#fff0f0; }
     .rd-q-label { font-size:11px; font-weight:700; color:var(--text-light); text-transform:uppercase; margin-bottom:8px; }
-    .rd-q-text  { font-size:15px; font-weight:500; margin-bottom:12px; line-height:1.5; }
+    .rd-q-text  { font-size:16px; font-weight:500; margin-bottom:14px; line-height:1.7; }
     .rd-tf-btns { display:flex; gap:10px; }
     .rd-tf-btn {
       flex:1; padding:10px; border-radius:10px; border:1.5px solid var(--border);
@@ -1336,10 +1372,11 @@ function renderEnvVocab() {
   fcIdx = 0; fcKnown = new Set(); fcPractice = new Set(); fcFlipped = false;
   const el = document.getElementById('vocab-content');
   el.innerHTML = `<div class="fc-wrap" id="fc-wrap">
-    <div class="fc-topbar">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px;margin-bottom:6px;">
+      <button onclick="renderVocabAll('all')" style="padding:5px 13px;border-radius:14px;border:1.5px solid var(--primary);font-size:13px;font-weight:700;cursor:pointer;background:var(--primary-light);color:var(--primary);white-space:nowrap;">📋 Totes</button>
       <span class="fc-counter" id="fc-counter">1 / ${envVocab.length}</span>
-      <div class="fc-dots" id="fc-dots"></div>
     </div>
+    <div class="fc-progress"><div class="fc-progress-fill" id="fc-progress-fill" style="width:${Math.round(1/envVocab.length*100)}%"></div></div>
     <div class="fc-scene" id="fc-scene" onclick="flipCard()">
       <div class="fc-card" id="fc-card">
         <div class="fc-front">
@@ -1353,6 +1390,7 @@ function renderEnvVocab() {
           <div class="fc-translation" id="fc-translation"></div>
           <div class="fc-example" id="fc-example"></div>
           <div class="fc-example-ca" id="fc-example-ca"></div>
+          <div class="fc-hint" style="margin-top:14px;">← Toca per tornar a la paraula</div>
         </div>
       </div>
     </div>
@@ -1385,15 +1423,8 @@ function renderFcCard() {
 }
 
 function renderFcDots() {
-  const dots = document.getElementById('fc-dots');
-  if (!dots) return;
-  dots.innerHTML = envVocab.map((_, i) => {
-    let cls = 'fc-dot';
-    if (i === fcIdx) cls += ' current';
-    else if (fcKnown.has(i)) cls += ' known';
-    else if (fcPractice.has(i)) cls += ' practice';
-    return `<div class="${cls}"></div>`;
-  }).join('');
+  const fill = document.getElementById('fc-progress-fill');
+  if (fill) fill.style.width = Math.round((fcIdx+1)/envVocab.length*100)+'%';
 }
 
 function flipCard() {
@@ -1444,6 +1475,57 @@ function showFcComplete() {
       <button class="fc-restart-btn" onclick="renderEnvVocab()">🔁 Tornar a repassar</button>
       <button class="fc-quiz-btn" onclick="startVocabQuiz()">🎮 Fer el test</button>
     </div>`;
+}
+
+/* ─── VOCABULARY ALL VIEW ─── */
+function renderVocabAll(filter) {
+  filter = filter || 'all';
+  const el = document.getElementById('vocab-content');
+  const totalKnown = [...fcKnown].length;
+  const totalPractice = [...fcPractice].length;
+  let items = envVocab.map((v, i) => ({
+    v, i, status: fcKnown.has(i) ? 'known' : fcPractice.has(i) ? 'practice' : 'unseen'
+  }));
+  if (filter === 'known') items = items.filter(x => x.status === 'known');
+  else if (filter === 'practice') items = items.filter(x => x.status === 'practice');
+  el.innerHTML = `<div style="padding:16px 20px 32px;">
+    <button onclick="renderEnvVocab()" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;border:1.5px solid var(--border);background:none;font-size:13px;cursor:pointer;color:var(--text-light);margin-bottom:12px;">← Targetes</button>
+    <div style="background:#f0eeff;border-radius:10px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:#4a3fa5;border-left:3px solid #9B6DC5;line-height:1.6;">💡 <strong>Repassa primer les 🟡 Repasso</strong>. Quan les dominis, torna a les targetes i marca-les com "Ja la sé".</div>
+    <div class="vc-filter-bar">
+      <button class="vc-filter-btn ${filter==='all'?'active':''}" onclick="renderVocabAll('all')">Totes (${envVocab.length})</button>
+      <button class="vc-filter-btn ${filter==='practice'?'active':''}" onclick="renderVocabAll('practice')">🟡 Repasso (${totalPractice})</button>
+      <button class="vc-filter-btn ${filter==='known'?'active':''}" onclick="renderVocabAll('known')">🟢 Sé (${totalKnown})</button>
+    </div>
+    ${items.length === 0 ? '<div style="text-align:center;padding:32px;color:var(--text-light);">Cap paraula en aquesta categoria.</div>' : ''}
+    <div class="vc-grid">
+      ${items.map(({v, i, status}) => `<div class="vc-grid-card ${status==='known'?'vc-known':status==='practice'?'vc-practice':''}" onclick="goToVocabCard(${i})">
+        <div class="vc-grid-emoji">${v.em}</div>
+        <div class="vc-grid-word">${v.word}</div>
+        <div class="vc-grid-tr">${v.tr}</div>
+        <div class="vc-grid-badge ${status==='known'?'vc-known':status==='practice'?'vc-practice':''}">${
+          status==='known'?'✓ Sé':status==='practice'?'🔁 Repasso':'○ Nova'}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function speakVocabWord(idx) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(envVocab[idx].word);
+  u.lang = 'en-GB'; u.rate = 0.82;
+  speechSynthesis.speak(u);
+}
+
+function goToVocabCard(idx) {
+  const savedKnown = new Set(fcKnown);
+  const savedPractice = new Set(fcPractice);
+  renderEnvVocab();
+  fcKnown = savedKnown;
+  fcPractice = savedPractice;
+  fcIdx = idx;
+  renderFcCard();
+  renderFcDots();
 }
 
 /* ─── VOCABULARY QUIZ ─── */
@@ -1511,17 +1593,18 @@ function showQuizScore() {
 
 /* ─── ENVIRONMENT GRAMMAR: PASSIVE VOICE ─── */
 const grammarExercises = [
-  { active:'Every year, humans cut down millions of trees.',         blank:'Every year, millions of trees _____ by humans.',          answer:'are cut down',         hint:'Present Simple → are + past participle' },
-  { active:'Scientists have discovered microplastics in human blood.', blank:'Microplastics _____ in human blood.',                   answer:'have been discovered', hint:'Present Perfect → have/has been + past participle' },
-  { active:'Rising temperatures are destroying coral reefs.',        blank:'Coral reefs _____ by rising temperatures.',               answer:'are being destroyed',  hint:'Present Continuous → are/is being + past participle' },
-  { active:'Governments will introduce new environmental laws.',     blank:'New environmental laws _____ by governments.',           answer:'will be introduced',   hint:'Future → will be + past participle' },
-  { active:'The factory has polluted the river for years.',          blank:'The river _____ by the factory for years.',              answer:'has been polluted',    hint:'Present Perfect → has/have been + past participle' },
+  { active:'Every year, humans cut down millions of trees.',         blank:'Every year, millions of trees _____ by humans.',          answer:'are cut down',         hint:'Present Simple → are + past participle',           options:['are cut down','is cut down','were cut down','have been cut'] },
+  { active:'Scientists have discovered microplastics in human blood.', blank:'Microplastics _____ in human blood.',                   answer:'have been discovered', hint:'Present Perfect → have/has been + past participle', options:['have been discovered','has been discovered','are discovered','were discovered'] },
+  { active:'Rising temperatures are destroying coral reefs.',        blank:'Coral reefs _____ by rising temperatures.',               answer:'are being destroyed',  hint:'Present Continuous → are/is being + past participle', options:['are being destroyed','are destroyed','were being destroyed','have been destroyed'] },
+  { active:'Governments will introduce new environmental laws.',     blank:'New environmental laws _____ by governments.',           answer:'will be introduced',   hint:'Future → will be + past participle',               options:['will be introduced','will introduce','are introduced','are being introduced'] },
+  { active:'The factory has polluted the river for years.',          blank:'The river _____ by the factory for years.',              answer:'has been polluted',    hint:'Present Perfect → has/have been + past participle', options:['has been polluted','have been polluted','is polluted','was polluted'] },
 ];
-
+let grMode = 'mc';
 let grAnswered = {};
 
 function renderEnvGrammar() {
   grAnswered = {};
+  grMode = 'mc';
   const el = document.getElementById('grammar-content');
   el.innerHTML = `<div class="gr-wrap">
     <div class="gr-title">🔧 Passive Voice</div>
@@ -1570,24 +1653,34 @@ function renderEnvGrammar() {
     </div>
 
     <div class="gr-ex-section">
-      <div class="gr-ex-title">✏️ Exercicis — transforma a passiva</div>
+      <div style="margin-bottom:16px;">
+        <div class="gr-ex-title" style="margin-bottom:12px;">✏️ Exercicis</div>
+        <div style="background:var(--border);border-radius:14px;padding:3px;display:flex;gap:3px;">
+          <button id="gr-mode-mc" class="gr-mode-toggle-btn" onclick="setGrMode('mc')" style="flex:1;background:var(--primary);color:white;border-color:transparent;border-radius:11px;padding:11px 16px;font-size:15px;">🎯 Tria l'opció</button>
+          <button id="gr-mode-write" class="gr-mode-toggle-btn" onclick="setGrMode('write')" style="flex:1;background:transparent;color:var(--text-light);border-color:transparent;border-radius:11px;padding:11px 16px;font-size:15px;">✍️ Escriu tu</button>
+        </div>
+      </div>
+      <div style="background:#f0eeff;border-radius:10px;padding:11px 14px;margin-bottom:16px;font-size:14px;color:#4a3fa5;border-left:3px solid #9B6DC5;line-height:1.6;">💡 <strong>Mode Tria:</strong> selecciona la forma passiva correcta. Quan te sentis segura, prova el mode <em>Escriu</em>.</div>
       ${grammarExercises.map((ex, i) => `
         <div class="gr-exercise" id="gr-ex-${i}">
           <div class="gr-ex-num">Exercici ${i+1} de ${grammarExercises.length}</div>
-          <div class="gr-ex-sentence" style="color:var(--text-light);font-size:13px;margin-bottom:6px">➤ Activa: <em>${ex.active}</em></div>
-          <div class="gr-ex-sentence">${ex.blank.replace('_____', '<span style="color:var(--primary);font-weight:700">_____</span>')}</div>
-          <input class="gr-input" id="gr-inp-${i}" placeholder="Escriu la forma passiva..." oninput="grHideHint(${i})">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
-            <button class="gr-check-btn" onclick="checkGrammar(${i})">Comprovar</button>
-            <button style="background:none;border:none;font-family:'Lexend',sans-serif;font-size:13px;color:var(--text-light);cursor:pointer;padding:4px 8px;" onclick="showGrHint(${i})">💡 Pista</button>
+          <div class="gr-ex-sentence" style="color:var(--text-light);font-size:14px;margin-bottom:8px;line-height:1.6;">➤ Activa: <em>${ex.active}</em></div>
+          <div class="gr-ex-sentence" style="font-size:16px;line-height:1.7;">${ex.blank.replace('_____', '<span style="color:var(--primary);font-weight:700;background:var(--primary-light);padding:2px 8px;border-radius:6px;">_____</span>')}</div>
+          <div class="gr-mc-opts" id="gr-mc-${i}">
+            ${ex.options.map(opt => `<button class="gr-mc-btn" onclick="checkGrammarMC(${i},this,this.textContent)">${opt}</button>`).join('')}
           </div>
-          <div class="gr-feedback" id="gr-fb-${i}"></div>
-          <div style="font-size:12px;color:#9B6DC5;display:none;margin-top:6px" id="gr-hint-${i}">💡 ${ex.hint}</div>
+          <input class="gr-input" id="gr-inp-${i}" placeholder="Escriu la forma passiva..." oninput="grHideHint(${i})" style="display:none;margin-top:12px;font-size:16px;">
+          <div id="gr-write-btns-${i}" style="display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <button class="gr-check-btn" onclick="checkGrammar(${i})">Comprovar</button>
+            <button style="background:none;border:none;font-size:14px;color:var(--text-light);cursor:pointer;padding:4px 8px;" onclick="showGrHint(${i})">💡 Pista</button>
+          </div>
+          <div class="gr-feedback" id="gr-fb-${i}" style="font-size:15px;"></div>
+          <div style="font-size:14px;color:#9B6DC5;display:none;margin-top:8px;line-height:1.6;" id="gr-hint-${i}">💡 ${ex.hint}</div>
         </div>
       `).join('')}
       <div id="gr-score" style="display:none;text-align:center;padding:20px 0">
         <div style="font-size:40px;font-weight:700;color:var(--primary)" id="gr-score-num"></div>
-        <div style="font-size:14px;color:var(--text-light);margin-top:6px" id="gr-score-msg"></div>
+        <div style="font-size:15px;color:var(--text-light);margin-top:6px" id="gr-score-msg"></div>
         <div class="gr-score-bar"><div class="gr-score-fill" id="gr-score-fill"></div></div>
       </div>
     </div>
@@ -1621,6 +1714,45 @@ function grHideHint(i) {
   box.classList.remove('wrong');
   document.getElementById('gr-inp-'+i).classList.remove('wrong');
   document.getElementById('gr-fb-'+i).textContent = '';
+}
+function setGrMode(mode) {
+  grMode = mode; grAnswered = {};
+  document.getElementById('gr-score').style.display = 'none';
+  const mcBtn = document.getElementById('gr-mode-mc');
+  const wrBtn = document.getElementById('gr-mode-write');
+  if (mcBtn) { mcBtn.style.background=mode==='mc'?'var(--primary)':'transparent'; mcBtn.style.color=mode==='mc'?'white':'var(--text-light)'; mcBtn.style.borderColor='transparent'; }
+  if (wrBtn) { wrBtn.style.background=mode==='write'?'var(--primary)':'transparent'; wrBtn.style.color=mode==='write'?'white':'var(--text-light)'; wrBtn.style.borderColor='transparent'; }
+  grammarExercises.forEach((ex,i) => {
+    const box=document.getElementById('gr-ex-'+i); if(!box) return;
+    const mcDiv=document.getElementById('gr-mc-'+i), inp=document.getElementById('gr-inp-'+i);
+    const wbtns=document.getElementById('gr-write-btns-'+i), fb=document.getElementById('gr-fb-'+i);
+    const hint=document.getElementById('gr-hint-'+i);
+    box.classList.remove('correct','wrong');
+    if(fb){fb.textContent='';fb.className='gr-feedback';} if(hint) hint.style.display='none';
+    if(mode==='mc'){
+      if(mcDiv){mcDiv.style.display='flex'; mcDiv.querySelectorAll('.gr-mc-btn').forEach(b=>{b.disabled=false;b.className='gr-mc-btn';});}
+      if(inp){inp.style.display='none';inp.value='';inp.disabled=false;inp.classList.remove('correct','wrong');}
+      if(wbtns) wbtns.style.display='none';
+    } else {
+      if(mcDiv) mcDiv.style.display='none';
+      if(inp){inp.style.display='block';inp.value='';inp.disabled=false;inp.classList.remove('correct','wrong');}
+      if(wbtns) wbtns.style.display='flex';
+    }
+  });
+}
+function checkGrammarMC(i,btn,chosen) {
+  if(btn.disabled) return;
+  const correct=grammarExercises[i].answer.toLowerCase().trim();
+  const opts=document.querySelectorAll('#gr-mc-'+i+' .gr-mc-btn');
+  opts.forEach(b=>b.disabled=true);
+  const isCorrect=chosen.toLowerCase().trim()===correct;
+  btn.classList.add(isCorrect?'mc-correct':'mc-wrong');
+  if(!isCorrect) opts.forEach(b=>{if(b.textContent.toLowerCase().trim()===correct) b.classList.add('mc-correct');});
+  const fb=document.getElementById('gr-fb-'+i);
+  if(fb){fb.textContent=isCorrect?'✓ Correcte!':'✗ '+grammarExercises[i].hint; fb.className='gr-feedback '+(isCorrect?'ok':'err');}
+  const box=document.getElementById('gr-ex-'+i);
+  if(box) box.classList.add(isCorrect?'correct':'wrong');
+  grAnswered[i]=true; grCheckComplete();
 }
 
 function grCheckComplete() {
@@ -1980,7 +2112,6 @@ function renderEnvWriting() {
   el.innerHTML = `
   <div style="padding:0 24px 32px;">
 
-    <!-- INTRO -->
     <div style="background:#f5f8ff;border-radius:14px;padding:16px 18px;margin-bottom:24px;border-left:4px solid var(--primary);">
       <div style="font-weight:700;font-size:16px;margin-bottom:4px;">📝 Opinion Essay</div>
       <div style="font-size:14px;color:var(--text-light);line-height:1.6;">
@@ -1989,7 +2120,6 @@ function renderEnvWriting() {
       </div>
     </div>
 
-    <!-- STRUCTURE -->
     <div class="wr-structure">
       <div class="wr-section-title">1️⃣ Estructura de la redacció</div>
       <div class="wr-block" style="--bc:#4A6FA5;">
@@ -2030,7 +2160,6 @@ function renderEnvWriting() {
       </div>
     </div>
 
-    <!-- CONNECTORS -->
     <div class="wr-connectors">
       <div class="wr-section-title">2️⃣ Connectors útils <span style="font-weight:400;font-size:12px;color:var(--text-light)">(toca per copiar)</span></div>
       <div class="wr-conn-group">
@@ -2085,7 +2214,6 @@ function renderEnvWriting() {
       </div>
     </div>
 
-    <!-- MODEL PARAGRAPH -->
     <div class="wr-model">
       <div class="wr-section-title">3️⃣ Paràgraf model</div>
       <div class="wr-model-box" id="wr-model-box">
@@ -2098,7 +2226,6 @@ function renderEnvWriting() {
       </div>
     </div>
 
-    <!-- TEMPLATE -->
     <div class="wr-template">
       <div class="wr-section-title">4️⃣ La teva redacció</div>
       <div class="wr-tmpl-box">
@@ -2119,6 +2246,11 @@ function renderEnvWriting() {
           <textarea id="wr-conclusion" placeholder="In conclusion,… We must…" oninput="updateWordCount()"></textarea>
         </div>
         <div class="wr-word-count">Paraules: <span id="wr-wcount">0</span> / 200 <span id="wr-wcount-hint" style="color:var(--env);display:none"> ✓ Bon rang!</span></div>
+        <div style="background:#f9f4ff;border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:13px;line-height:1.7;border-left:3px solid #9B6DC5;">
+          <strong>📌 La revisió detecta dos tipus:</strong><br>
+          <span style="color:#a01a1a;font-weight:700;">🔴 Error</span> — problema d'estructura o gramàtica que cal corregir.<br>
+          <span style="color:#8a4a10;font-weight:700;">🟡 Millora</span> — suggeriment d'estil per enriquir la redacció.
+        </div>
         <div class="wr-submit-row">
           <button class="wr-submit-btn" onclick="checkWriting()">Revisa la meva redacció</button>
           <button class="wr-clear-btn" onclick="clearWriting()">Neteja</button>
@@ -2139,10 +2271,8 @@ function copyConnector(el) {
   setTimeout(() => el.classList.remove('copied'), 1200);
 }
 
-let wrModelUtterance = null;
 function speakModel() {
-  const box = document.getElementById('wr-model-box');
-  if (!box) return;
+  if (!window.speechSynthesis) return;
   if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
   const text = "Every year, millions of tons of plastic waste end up in our oceans. In my opinion, governments should ban single-use plastics immediately. Firstly, plastic pollution is devastating marine ecosystems. Sea turtles and whales die after swallowing plastic bags. Therefore, a ban would directly protect wildlife. Furthermore, plastic takes hundreds of years to decompose. As a result, even small changes now will have a huge impact on future generations. However, some argue that alternatives are too expensive for poorer communities. Despite this, governments could subsidise eco-friendly options. In conclusion, the environmental damage caused by plastic is too serious to ignore. We must act now to protect our planet.";
   const u = new SpeechSynthesisUtterance(text);
@@ -2177,40 +2307,60 @@ function checkWriting() {
   const concl    = (document.getElementById('wr-conclusion')||{}).value||'';
   const all      = [intro, forPara, against, concl].join(' ');
   const wordCount= all.trim() === '' ? 0 : all.trim().split(/\s+/).length;
-
-  const tips = [];
-
-  if (wordCount < 100) {
-    tips.push('📏 La teva redacció té menys de 100 paraules. Intenta arribar a 150–200 paraules.');
-  } else if (wordCount >= 140 && wordCount <= 220) {
-    tips.push('📏 Excel·lent! Tens ' + wordCount + ' paraules — ben dins del rang PAU (150–200).');
-  } else if (wordCount > 220) {
-    tips.push('📏 Tens ' + wordCount + ' paraules. Intenta reduir una mica — 150–200 és ideal.');
-  }
-
-  const opinionWords = ['in my opinion','i believe','i think','it seems'];
-  const addWords     = ['firstly','furthermore','in addition','moreover','secondly'];
-  const contrastWords= ['however','on the other hand','despite','nevertheless','although'];
-  const concludeWords= ['in conclusion','to sum up','all things considered','overall'];
-
   const textLower = all.toLowerCase();
-  if (!opinionWords.some(w => textLower.includes(w)))
-    tips.push('💬 Afegeix una expressió d\'opinió a la introducció: "In my opinion," o "I strongly believe that".');
-  if (!addWords.some(w => textLower.includes(w)))
-    tips.push('➕ Falta un connector per afegir idees: "Firstly," / "Furthermore," / "Moreover,".');
+
+  const errors = [];
+  const suggestions = [];
+
+  if (intro.trim().length < 10)
+    errors.push('La introducció és massa curta o buida. Escriu almenys 2 frases que presentin el tema.');
+  if (forPara.trim().length < 10)
+    errors.push('L\'apartat "Arguments FOR" és massa curt. Inclou 2 arguments amb exemple.');
+  if (concl.trim().length < 10)
+    errors.push('La conclusió és massa curta o buida. Resumeix la teva postura en 1-2 frases.');
+  if (wordCount < 100)
+    errors.push('La redacció té ' + wordCount + ' paraules. Cal arribar a un mínim de 150 (format PAU).');
+  const contrastWords = ['however','on the other hand','despite','nevertheless','although'];
+  const concludeWords = ['in conclusion','to sum up','all things considered','overall'];
   if (!contrastWords.some(w => textLower.includes(w)))
-    tips.push('↔️ Falta un connector de contrast: "However," / "On the other hand,".');
+    errors.push('Falta un connector de contrast obligatori: "However," / "On the other hand," / "Despite this,".');
   if (!concludeWords.some(w => textLower.includes(w)))
-    tips.push('🏁 Falta un connector de conclusió: "In conclusion," / "To sum up,".');
+    errors.push('Falta un connector de conclusió: "In conclusion," / "To sum up,".');
 
-  if (intro.trim().length < 10)   tips.push('⚠️ La introducció sembla molt curta o buida.');
-  if (forPara.trim().length < 10) tips.push('⚠️ L\'apartat "Arguments FOR" sembla molt curt o buit.');
-  if (concl.trim().length < 10)   tips.push('⚠️ La conclusió sembla molt curta o buida.');
-
-  if (tips.length === 0) tips.push('🎉 Tot sembla bé! Revisa els connectors i que cada paràgraf tingui una idea clara.');
+  const opinionWords = ['in my opinion','i believe','i think','it seems clear','i strongly'];
+  if (!opinionWords.some(w => textLower.includes(w)))
+    suggestions.push('Afegeix una expressió d\'opinió a la introducció: "In my opinion," o "I strongly believe that". Suma punts a la PAU.');
+  const addWords = ['firstly','furthermore','in addition','moreover','secondly'];
+  if (!addWords.some(w => textLower.includes(w)))
+    suggestions.push('Usa connectors per ordenar els arguments: "Firstly,", "Furthermore,", "Moreover,". Milloren la cohesió del text.');
+  if (wordCount >= 100 && wordCount < 140)
+    suggestions.push('Tens ' + wordCount + ' paraules. Allarga fins a 150–200 per aconseguir la nota màxima a la PAU.');
+  else if (wordCount > 220)
+    suggestions.push('Tens ' + wordCount + ' paraules. Millor reduir una mica — el rang ideal PAU és 150–200.');
+  else if (wordCount >= 140 && wordCount <= 220)
+    suggestions.push('Perfecte: ' + wordCount + ' paraules. Estàs dins del rang ideal PAU (150–200). ✓');
 
   const list = document.getElementById('wr-feedback-list');
-  if (list) list.innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+  if (list) {
+    let html = `<div class="wr-fb-legend">
+      <span class="wr-fb-badge err">🔴 Error a corregir</span>
+      <span class="wr-fb-badge sug">🟡 Millora d'estil</span>
+    </div>`;
+    if (errors.length) {
+      html += `<div class="wr-fb-section"><div class="wr-fb-section-title" style="color:#a01a1a;">🔴 Errors de gramàtica i estructura</div>
+        ${errors.map(e => `<div class="wr-fb-item err">${e}</div>`).join('')}</div>`;
+    }
+    if (suggestions.length) {
+      html += `<div class="wr-fb-section"><div class="wr-fb-section-title" style="color:#8a4a10;">🟡 Suggeriments d'estil i vocabulari</div>
+        ${suggestions.map(s => `<div class="wr-fb-item sug">${s}</div>`).join('')}</div>`;
+    }
+    if (!errors.length && suggestions.filter(s => !s.includes('✓')).length === 0) {
+      html += `<div class="wr-fb-item ok">🎉 Excel·lent! Redacció ben estructurada i amb tots els elements necessaris.</div>`;
+    } else if (!errors.length) {
+      html += `<div class="wr-fb-item ok" style="margin-top:4px;">✅ Cap error estructural! Revisa els suggeriments per perfeccionar la redacció.</div>`;
+    }
+    list.innerHTML = html;
+  }
   const fb = document.getElementById('wr-feedback');
   if (fb) { fb.classList.add('show'); fb.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
   awardXP(25, 'Writing · Environment', 'env_writing');
@@ -2512,6 +2662,15 @@ function speakSound(word) {
   u.lang = 'en-GB'; u.rate = 0.78;
   speechSynthesis.speak(u);
 }
+function checkSndQuizOpt(el, isCorrect) {
+  const container = el.closest('.snd-quiz-item');
+  if (!container) return;
+  container.querySelectorAll('.snd-quiz-opt').forEach(b => { b.disabled = true; b.onclick = null; });
+  el.classList.add(isCorrect ? 'snd-ok' : 'snd-err');
+  if (!isCorrect) {
+    container.querySelectorAll('.snd-quiz-opt').forEach(b => { if (b.dataset.correct === 'true') b.classList.add('snd-ok'); });
+  }
+}
 
 function renderSounds() {
   const el = document.getElementById('sounds-content');
@@ -2607,6 +2766,17 @@ function renderSounds() {
         { pat:'ch = /ʃ/',  examples:[['ma<b>ch</b>ine','machine'],['<b>ch</b>ef','chef'],['bro<b>ch</b>ure','brochure']], tip:'Paraules d\'origen francès. CH sona "tx" suau (com "sh").' },
       ]
     },
+    {
+      icon:'📝', title:'-TION / -SION: el final de les paraules llargues',
+      col: c.purple,
+      rule:'Les terminacions <strong>-tion</strong> i <strong>-sion</strong> s\'utilitzen molt en anglès formal i científic. <strong>-tion</strong> sempre sona <em>"/shən/"</em>. <strong>-sion</strong> pot sonar com "/shən/" o "/zhən/" depèn del context.',
+      pill:'-tion = /ʃən/ · -sion = /ʃən/ o /ʒən/',
+      cards: [
+        { pat:'-tion /ʃən/', examples:[['na<b>tion</b>','nation'],['pollu<b>tion</b>','pollution'],['ac<b>tion</b>','action'],['educa<b>tion</b>','education']], tip:'Sempre "shon". Molt freqüent en vocabulari acadèmic i científic.' },
+        { pat:'-sion /ʒən/', examples:[['vi<b>sion</b>','vision'],['deci<b>sion</b>','decision'],['divi<b>sion</b>','division'],['provi<b>sion</b>','provision']], tip:'"Zhon" (vibra la gola). Apareix quan va darrere de vocal.' },
+        { pat:'-sion /ʃən/', examples:[['ten<b>sion</b>','tension'],['man<b>sion</b>','mansion'],['exten<b>sion</b>','extension']], tip:'"Shon" (no vibra). Apareix quan va darrere de consonant.' },
+      ]
+    },
   ];
 
   const makeChips = (examples) => examples.map(([html, word]) =>
@@ -2623,6 +2793,16 @@ function renderSounds() {
     </div>
   `).join('');
 
+  const makeQuiz = (cards, col) => {
+    if (cards.length < 2) return '';
+    const ci = Math.floor(Math.random() * cards.length);
+    const card = cards[ci];
+    const ex = card.examples[Math.floor(Math.random() * card.examples.length)];
+    const word = ex[1];
+    const opts = cards.map((c, i) => `<button class="snd-quiz-opt" data-correct="${i===ci}" onclick="checkSndQuizOpt(this,${i===ci})">${c.pat}</button>`).join('');
+    return `<div class="snd-quiz"><div class="snd-quiz-label">🎯 Miniexercici: escolta i identifica el patró</div><div class="snd-quiz-item"><button class="snd-quiz-word-btn" onclick="speakSound('${word.replace(/'/g,"\\'")}')">🔊 ${word}</button><span style="font-size:12px;color:var(--text-light);margin:0 4px">→</span>${opts}</div></div>`;
+  };
+
   el.innerHTML = `
     <div style="padding-top:20px;">
       <div class="snd-intro">
@@ -2638,6 +2818,7 @@ function renderSounds() {
             <span class="snd-rule-pill" style="--rc:${g.col.rc};--rct:${g.col.rc};background:${g.col.rcbg};color:${g.col.rc};">${g.pill}</span>
           </div>
           <div class="snd-cards" style="padding-left:0;">${makeCards(g.cards, g.col)}</div>
+          ${makeQuiz(g.cards, g.col)}
         </div>
         <hr class="snd-divider">
       `).join('')}
