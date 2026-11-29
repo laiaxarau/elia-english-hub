@@ -294,13 +294,13 @@
 
     .fc-scene { perspective:1000px; margin-bottom:16px; cursor:pointer; }
     .fc-card {
-      position:relative; width:100%; min-height:220px;
+      position:relative; width:100%; min-height:300px;
       transform-style:preserve-3d; transition:transform .45s ease;
       border-radius:var(--radius);
     }
     .fc-card.flipped { transform:rotateY(180deg); }
     .fc-front, .fc-back {
-      position:absolute; width:100%; min-height:220px;
+      position:absolute; width:100%; min-height:300px;
       backface-visibility:hidden; border-radius:var(--radius);
       border:1.5px solid var(--border); padding:24px;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -316,7 +316,7 @@
       padding:7px 16px; font-family:'Lexend',sans-serif; font-size:13px;
       color:var(--primary); cursor:pointer; font-weight:500; margin-bottom:14px;
     }
-    .fc-hint { font-size:12px; color:var(--text-light); }
+    .fc-hint { font-size:15px; font-weight:700; color:var(--primary); opacity:0.75; }
     .fc-translation { font-size:22px; font-weight:700; color:#2a6a4a; margin-bottom:14px; }
     .fc-example { font-size:14px; color:var(--text); line-height:1.6; margin-bottom:6px; font-style:italic; }
     .fc-example-ca { font-size:13px; color:var(--text-light); line-height:1.5; }
@@ -1398,9 +1398,9 @@ function renderEnvVocab() {
       <button class="fc-btn fc-btn-practice" onclick="markCard(false)">🔁 La repasso</button>
       <button class="fc-btn fc-btn-know" onclick="markCard(true)">✓ Ja la sé</button>
     </div>
-    <div class="fc-nav">
-      <button class="fc-nav-btn" onclick="prevCard()">←</button>
-      <button class="fc-nav-btn" onclick="nextCard()">→</button>
+    <div class="fc-nav" style="display:flex;gap:12px;margin-top:16px;">
+      <button id="fc-prev-btn" onclick="prevCard()" style="flex:1;padding:16px 10px;border-radius:16px;border:2px solid #E8E0D8;background:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:56px;">← Anterior</button>
+      <button id="fc-next-btn" onclick="nextCard()" style="flex:1;padding:16px 10px;border-radius:16px;border:2px solid #4A6FA5;background:#EBF0F8;color:#4A6FA5;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:56px;">Següent →</button>
     </div>
   </div>`;
   renderFcCard();
@@ -1420,6 +1420,18 @@ function renderFcCard() {
   if (card) { card.classList.remove('flipped'); fcFlipped = false; }
   const actions = document.getElementById('fc-actions');
   if (actions) actions.style.display = 'none';
+  // Nav buttons: always visible, dimmed at boundaries
+  const prevBtn = document.getElementById('fc-prev-btn');
+  const nextBtn = document.getElementById('fc-next-btn');
+  if (prevBtn) {
+    prevBtn.style.opacity = fcIdx === 0 ? '0.35' : '1';
+    prevBtn.style.pointerEvents = fcIdx === 0 ? 'none' : 'auto';
+  }
+  if (nextBtn) {
+    const isLast = fcIdx === envVocab.length - 1;
+    nextBtn.style.opacity = isLast ? '0.35' : '1';
+    nextBtn.style.pointerEvents = isLast ? 'none' : 'auto';
+  }
 }
 
 function renderFcDots() {
